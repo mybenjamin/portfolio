@@ -8,13 +8,13 @@
       cx="16"
       cy="16"
       r="9"
-      fill="#f4ecd8"
+      fill="#f5ead6"
     />
     <circle
       cx="20"
       cy="13"
       r="8"
-      fill="#0b1023"
+      fill="#070a0c"
     />
     <ellipse
       cx="16"
@@ -22,7 +22,7 @@
       rx="15"
       ry="4.5"
       transform="rotate(-20 16 16)"
-      stroke="#f9b872"
+      stroke="#dd766c"
       stroke-width="1.6"
     />
   </svg>

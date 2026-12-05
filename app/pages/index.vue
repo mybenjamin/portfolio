@@ -2,34 +2,54 @@
 import { caseStudies, chapters, profile, skills, whatIDo } from '~/data/site'
 
 useSeoMeta({ ogTitle: `${profile.name} · ${profile.role}` })
+
+const timeline = [...chapters].reverse()
 </script>
 
 <template>
   <div>
     <!-- Hero -->
-    <section class="relative isolate flex min-h-[92vh] items-center overflow-hidden">
-      <SkyScene
-        :seed="7"
-        :hue="28"
+    <section
+      id="hero"
+      class="relative isolate flex min-h-svh items-center overflow-hidden"
+      aria-labelledby="hero-title"
+    >
+      <ValleyScene
+        eager
+        :sink="0.2"
         class="-z-10"
-      />
-      <UContainer class="max-w-6xl pt-24 pb-48">
-        <p class="eyebrow">
-          {{ profile.role }} · {{ profile.focus }} · {{ profile.location }}
-        </p>
-        <h1 class="mt-5 max-w-4xl font-display text-5xl leading-[1.05] font-semibold text-balance text-highlighted sm:text-7xl">
-          {{ profile.headline }}
-        </h1>
-        <span class="rule mt-8 w-24" />
-        <p class="mt-8 max-w-2xl text-lg text-pretty text-default sm:text-xl">
+      >
+        <div class="absolute top-[-8%] right-[-62%] w-[min(120vw,1150px)] opacity-80 sm:right-[-16%] sm:opacity-100 lg:right-[-8%]">
+          <PlanetOrb
+            kind="gas"
+            :hue="32"
+            :seed="7"
+            ring
+            :tilt="-9"
+            class="block w-full"
+          />
+        </div>
+      </ValleyScene>
+      <div class="absolute inset-y-0 left-0 -z-10 w-2/3 bg-linear-to-r from-void/70 to-transparent" />
+
+      <div class="shell pt-32 pb-44">
+        <div class="max-w-[12.5em] text-[clamp(2.5rem,4.4vw,5.25rem)]">
+          <h1
+            id="hero-title"
+            class="display-1"
+          >
+            {{ profile.headline }}
+          </h1>
+        </div>
+        <p class="mt-6 max-w-[540px] text-pretty">
           {{ profile.intro }}
         </p>
-        <div class="mt-10 flex flex-wrap gap-3">
+        <div class="mt-9 flex flex-wrap gap-3">
           <UButton
             to="#work"
             size="xl"
             label="Explore my work"
-            trailing-icon="i-lucide-arrow-down"
+            class="h-12 px-6 text-base"
           />
           <UButton
             to="#contact"
@@ -37,153 +57,228 @@ useSeoMeta({ ogTitle: `${profile.name} · ${profile.role}` })
             color="neutral"
             variant="outline"
             label="Get in touch"
+            class="h-12 px-6 text-base"
           />
         </div>
-      </UContainer>
+      </div>
     </section>
 
     <!-- What I do -->
-    <section class="py-24 sm:py-32">
-      <UContainer class="max-w-6xl">
-        <div class="grid gap-12 lg:grid-cols-[1.1fr_1fr]">
-          <div>
-            <SectionHeading
-              eyebrow="What I do"
-              :title="whatIDo.title"
-            />
-            <div class="mt-6 space-y-4 text-lg text-muted">
-              <p
-                v-for="p in whatIDo.paragraphs"
-                :key="p"
-              >
-                {{ p }}
-              </p>
-            </div>
-          </div>
-          <ul class="grid content-start gap-4">
-            <li
-              v-for="p in whatIDo.pillars"
-              :key="p.title"
-              class="flex gap-4 rounded-2xl border border-default bg-elevated/50 p-5"
-            >
+    <section
+      id="about"
+      class="relative isolate -mt-24 overflow-hidden"
+      aria-labelledby="what-title"
+    >
+      <SkyScene
+        sky
+        :seed="19"
+        :hue="30"
+        :height="1100"
+        :horizon="0.8"
+        :planets="[
+          { x: 0.5, y: 0.9, r: 380, kind: 'gas', ring: true, tilt: -3 },
+          { x: 0.14, y: 0.28, r: 52, kind: 'ocean', hue: 205 },
+          { x: 0.83, y: 0.45, r: 24, kind: 'rocky', hue: 12 }
+        ]"
+        class="-z-10"
+      />
+      <div class="absolute inset-x-0 top-0 -z-10 h-48 bg-linear-to-b from-(--ui-bg) to-transparent" />
+
+      <div class="shell flex min-h-[110svh] flex-col items-center pt-36 pb-[44svh] text-center">
+        <h2
+          id="what-title"
+          v-reveal
+          class="display-2"
+        >
+          {{ whatIDo.title }}
+        </h2>
+        <div class="mt-6 max-w-[600px] space-y-4">
+          <p
+            v-for="(p, i) in whatIDo.paragraphs"
+            :key="p"
+            v-reveal="0.05 * (i + 1)"
+            class="text-pretty"
+          >
+            {{ p }}
+          </p>
+        </div>
+        <ul class="mt-12 grid max-w-4xl gap-8 text-left sm:grid-cols-3 sm:gap-6">
+          <li
+            v-for="(p, i) in whatIDo.pillars"
+            :key="p.title"
+            v-reveal="0.08 * i"
+            class="border-t border-line pt-5"
+          >
+            <p class="flex items-center gap-2 text-cream">
               <UIcon
                 :name="p.icon"
-                class="mt-1 size-6 shrink-0 text-primary"
+                class="size-4 text-coral"
               />
-              <div>
-                <p class="font-display text-lg font-semibold text-highlighted">
-                  {{ p.title }}
-                </p>
-                <p class="mt-1 text-muted">
-                  {{ p.text }}
-                </p>
-              </div>
-            </li>
-          </ul>
-        </div>
-        <WorldTiles
-          class="mt-20"
-          :seed="12"
-        />
-      </UContainer>
+              {{ p.title }}
+            </p>
+            <p class="mt-2 text-[14.5px] leading-normal text-sage">
+              {{ p.text }}
+            </p>
+          </li>
+        </ul>
+      </div>
     </section>
 
     <!-- Work -->
     <section
       id="work"
-      class="scroll-mt-20 py-24 sm:py-32"
+      class="relative isolate"
+      aria-labelledby="work-title"
     >
-      <UContainer class="max-w-6xl">
-        <SectionHeading
-          eyebrow="Selected work"
-          title="Products I’ve helped build"
-          intro="Three chapters of my career, told as case studies — what the product was, what I owned, and what I shipped."
-        />
-        <div class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <CaseStudyCard
-            v-for="(s, i) in caseStudies"
-            :key="s.slug"
-            :study="s"
-            :index="i"
+      <SkyScene
+        :seed="3"
+        :height="1600"
+        :ridges="false"
+        :milky-way="false"
+        :stars="140"
+        :haze="false"
+        :fade="false"
+        class="-z-10"
+      />
+      <div
+        class="absolute inset-y-0 right-0 -z-10 hidden w-1/2 lg:block"
+        aria-hidden="true"
+      >
+        <div class="sticky top-0 h-svh">
+          <SkyScene
+            :seed="13"
+            :hue="32"
+            :height="1000"
+            :ridges="false"
+            :stars="0"
+            :milky-way="false"
+            cliff
+            :fade="false"
           />
         </div>
-      </UContainer>
+      </div>
+
+      <div class="shell py-28 sm:py-36">
+        <div class="max-w-[640px]">
+          <SectionHeading
+            id="work-title"
+            title="Selected work"
+            intro="Three chapters of my career, told as case studies: what the product was, what I owned, and what I shipped."
+          />
+          <div class="mt-14 space-y-10 lg:space-y-40">
+            <div
+              v-for="(s, i) in caseStudies"
+              :key="s.slug"
+              v-reveal
+            >
+              <CaseStudyCard
+                :study="s"
+                :index="i"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Experience -->
     <section
       id="experience"
-      class="scroll-mt-20 py-24 sm:py-32"
+      class="relative isolate overflow-hidden"
+      aria-labelledby="exp-title"
     >
-      <UContainer class="max-w-6xl">
-        <SectionHeading
-          eyebrow="How I got here"
-          title="Eight years, four teams, one through-line"
-          intro="Consulting taught me to ship for other people; product teams taught me to own what I ship."
+      <div class="absolute inset-x-0 top-0 -z-10 h-[max(118svh,820px)]">
+        <SkyScene
+          sky
+          :seed="29"
+          :hue="30"
+          :height="1000"
+          :horizon="0.84"
+          :planets="[{ x: 0.66, y: 0.58, r: 160, kind: 'gas', ring: true, tilt: -6 }]"
+          arches
+          shafts
         />
-        <ol class="mt-14 grid gap-6 md:grid-cols-2">
-          <li
-            v-for="c in chapters"
-            :key="c.company"
-            class="relative rounded-2xl border border-default bg-elevated/50 p-6"
+      </div>
+      <div class="absolute inset-x-0 top-0 -z-10 h-40 bg-linear-to-b from-(--ui-bg) to-transparent" />
+      <div class="absolute inset-y-0 left-0 -z-10 w-1/2 bg-linear-to-r from-void/70 to-transparent" />
+
+      <div class="shell pt-32 pb-24 sm:pt-40">
+        <div class="max-w-md">
+          <p
+            v-reveal
+            class="eyebrow"
           >
-            <span
-              class="font-display text-5xl font-semibold"
-              :style="{ color: `hsl(${c.hue} 70% 72%)` }"
-            >{{ c.label }}</span>
-            <p class="eyebrow mt-4">
-              {{ c.company }} · {{ c.period }}
+            How I got here
+          </p>
+          <h2
+            id="exp-title"
+            v-reveal
+            class="mt-4 display-3"
+          >
+            Eight years, four teams, one through-line
+          </h2>
+          <p
+            v-reveal="0.05"
+            class="mt-5 text-pretty"
+          >
+            I started in consulting, building Vue front-ends and admin tools for clients, then moved into product teams where I could own what I ship.
+          </p>
+          <p
+            v-reveal="0.1"
+            class="mt-4 text-pretty"
+          >
+            The common thread: interfaces that have to work for a lot of people, the first time.
+          </p>
+          <NuxtLink
+            v-reveal="0.15"
+            to="/about"
+            class="mt-6 inline-block text-sm link-line"
+          >
+            Read the longer version →
+          </NuxtLink>
+        </div>
+
+        <ol class="mt-[clamp(12rem,calc(118svh_-_40rem),30rem)] grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
+          <li
+            v-for="(c, i) in timeline"
+            :key="c.company"
+            v-reveal="0.06 * i"
+          >
+            <p class="flex items-center gap-2 text-[15px] text-cream">
+              <span class="size-1.5 rounded-full bg-coral" />
+              {{ c.label === 'Now' ? 'Now' : c.label }} · {{ c.company }}
             </p>
-            <h3 class="mt-2 font-display text-xl font-semibold text-highlighted">
-              {{ c.title }}
-            </h3>
-            <p class="mt-2 text-muted">
-              {{ c.body[0] }}
+            <p class="mt-2 font-mono text-[11px] tracking-[0.06em] text-sage uppercase">
+              {{ c.period }} · {{ c.role }}
+            </p>
+            <p class="mt-3 text-[14.5px] leading-normal text-sage">
+              {{ c.title }}. {{ c.pickedUp }}.
             </p>
           </li>
         </ol>
-        <UButton
-          to="/about"
-          label="Read the longer version"
-          trailing-icon="i-lucide-arrow-right"
-          variant="link"
-          class="mt-8 px-0"
-        />
-      </UContainer>
-    </section>
 
-    <!-- Tech stack -->
-    <section
-      id="stack"
-      class="scroll-mt-20 py-24 sm:py-32"
-    >
-      <UContainer class="max-w-6xl">
-        <SectionHeading
-          eyebrow="Tech stack"
-          title="Tools that keep teams moving"
-          intro="Front-end focused, with strong TypeScript foundations and enough backend to own a feature end to end."
-        />
-        <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          <div
-            v-for="g in skills"
-            :key="g.group"
-          >
-            <p class="eyebrow mb-3">
-              {{ g.group }}
-            </p>
-            <div class="flex flex-wrap gap-2">
-              <UBadge
-                v-for="item in g.items"
-                :key="item"
-                :label="item"
-                color="neutral"
-                variant="outline"
-                size="lg"
-              />
+        <div
+          v-reveal
+          class="mt-20 border-t border-line pt-8"
+        >
+          <p class="eyebrow">
+            Toolkit
+          </p>
+          <dl class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+            <div
+              v-for="g in skills"
+              :key="g.group"
+            >
+              <dt class="text-[15px] text-cream">
+                {{ g.group }}
+              </dt>
+              <dd class="mt-2 text-[14px] leading-relaxed text-sage">
+                {{ g.items.join(' · ') }}
+              </dd>
             </div>
-          </div>
+          </dl>
         </div>
-      </UContainer>
+      </div>
     </section>
 
     <ContactSection />

@@ -27,3 +27,11 @@ All copy lives in [`app/data/site.ts`](app/data/site.ts): profile, case studies,
 ## Deploy
 
 Pushing to `main` runs `.github/workflows/deploy.yml`, which lints, runs `npm run generate`, and publishes `.output/public` to GitHub Pages. The custom domain is set by `public/CNAME`.
+
+## Art credits
+
+Background art is adapted (resized, night-graded, converted to WebP) from CC BY 4.0 works — see [`public/art/CREDITS.md`](public/art/CREDITS.md):
+
+- Valley layers: “Free Valley Background” by **LudicArts** (OpenGameArt)
+- Night sky: “Three Sky Backgrounds” by **KokoroReflections** (OpenGameArt)
+- “Cosmic Cliffs” in Carina: **NASA, ESA, CSA, and STScI** (ESA/Webb)

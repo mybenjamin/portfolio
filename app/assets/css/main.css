@@ -2,84 +2,188 @@
 @import "@nuxt/ui";
 
 @theme static {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Fraunces', ui-serif, Georgia, serif;
+  --font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, 'Courier New', monospace;
 
-  /* Primary: warm "lantern" amber */
-  --color-sun-50: #fff7ed;
-  --color-sun-100: #feecd3;
-  --color-sun-200: #fcd5a5;
-  --color-sun-300: #f9b872;
-  --color-sun-400: #f59d4a;
-  --color-sun-500: #ee8530;
-  --color-sun-600: #d66a1f;
-  --color-sun-700: #b2511b;
-  --color-sun-800: #8e411d;
-  --color-sun-900: #74371b;
-  --color-sun-950: #3f1a0b;
+  /* Primary: soft coral, used for CTAs and small accents */
+  --color-sun-50: #fdf3f1;
+  --color-sun-100: #fbe4e0;
+  --color-sun-200: #f6c9c2;
+  --color-sun-300: #eea79e;
+  --color-sun-400: #dd766c;
+  --color-sun-500: #cf5f55;
+  --color-sun-600: #b84a41;
+  --color-sun-700: #9a3c35;
+  --color-sun-800: #7e3430;
+  --color-sun-900: #69302c;
+  --color-sun-950: #391614;
 
-  /* Neutral: dusky night */
-  --color-night-50: #f6f2e9;
-  --color-night-100: #ebe5d8;
-  --color-night-200: #d4cdbf;
-  --color-night-300: #b0abb5;
-  --color-night-400: #8a87a0;
-  --color-night-500: #66657f;
-  --color-night-600: #4a4a66;
-  --color-night-700: #33354f;
-  --color-night-800: #212540;
-  --color-night-900: #151a32;
-  --color-night-950: #0b1023;
+  /* Neutral: near-black night with warm cream highs */
+  --color-night-50: #fffaf1;
+  --color-night-100: #f5ead6;
+  --color-night-200: #ddd5c4;
+  --color-night-300: #b0bbae;
+  --color-night-400: #8d968b;
+  --color-night-500: #6b726a;
+  --color-night-600: #4a504b;
+  --color-night-700: #2c3234;
+  --color-night-800: #171d21;
+  --color-night-900: #0f1417;
+  --color-night-950: #070a0c;
 
-  --color-moon: #f4ecd8;
+  /* Single-value tokens */
+  --color-void: #070a0c;
+  --color-panel: #0f1417;
+  --color-cream: #f5ead6;
+  --color-paper: #fffaf1;
+  --color-sage: #b0bbae;
+  --color-ink: #142030;
+  --color-coral: #dd766c;
+  --color-coral-hi: #e8877d;
+  --color-amber: #e9b16b;
+  --color-hairline: #f5ead617;
+  --color-line: #f5ead621;
+
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :root {
   --ui-radius: 0.75rem;
+  --ui-header-height: 70px;
+  --pad: clamp(20px, 4.4vw, 72px);
+  --col: 1296px;
 }
 
 .dark {
-  --ui-bg: var(--color-night-950);
-  --ui-bg-muted: var(--color-night-900);
-  --ui-bg-elevated: var(--color-night-900);
+  --ui-bg: var(--color-void);
+  --ui-bg-muted: var(--color-panel);
+  --ui-bg-elevated: var(--color-panel);
   --ui-bg-accented: var(--color-night-800);
-  --ui-text: var(--color-night-100);
-  --ui-text-highlighted: var(--color-moon);
-  --ui-text-muted: var(--color-night-300);
+  --ui-text: var(--color-paper);
+  --ui-text-highlighted: var(--color-cream);
+  --ui-text-muted: var(--color-sage);
   --ui-text-dimmed: var(--color-night-400);
-  --ui-border: color-mix(in oklab, var(--color-night-700) 70%, transparent);
-  --ui-border-accented: var(--color-night-600);
+  --ui-text-toned: var(--color-night-200);
+  --ui-border: var(--color-line);
+  --ui-border-muted: var(--color-hairline);
+  --ui-border-accented: color-mix(in oklab, var(--color-cream) 28%, transparent);
+  --ui-primary: var(--color-coral);
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 88px;
 }
 
 body {
   background: var(--ui-bg);
+  color: var(--ui-text);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background: var(--color-sun-400);
-  color: var(--color-night-950);
+  background: var(--color-coral);
+  color: var(--color-ink);
 }
 
+:focus-visible {
+  outline: 2px solid var(--color-cream);
+  outline-offset: 4px;
+}
+
+/* ---------- Layout ---------- */
+
+/* Shared page column: 1296px wide with fluid side padding */
+@utility shell {
+  width: 100%;
+  max-width: calc(var(--col) + 2 * var(--pad));
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+/* ---------- Type ---------- */
+
+/* Mono label: 12px uppercase Space Mono in sage */
 @utility eyebrow {
+  font-family: var(--font-mono);
   font-size: 0.75rem;
-  letter-spacing: 0.16em;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--ui-text-muted);
+  color: var(--color-sage);
 }
 
-@utility rule {
-  display: block;
-  height: 2px;
-  width: 4rem;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--color-sun-300), transparent);
+@utility display-1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 4.4vw, 5.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.026em;
+  color: var(--color-cream);
+  text-wrap: balance;
 }
 
-/* Motion: paused by the header toggle or by the OS setting */
+@utility display-2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 2.8vw, 2.75rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: var(--color-cream);
+  text-wrap: balance;
+}
+
+@utility display-3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  line-height: 1.14;
+  letter-spacing: -0.026em;
+  color: var(--color-cream);
+  text-wrap: balance;
+}
+
+@utility title-card {
+  font-weight: 400;
+  font-size: 1.3125rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-cream);
+}
+
+/* Underlined text link (cream, hairline underline that warms on hover) */
+@utility link-line {
+  color: var(--color-cream);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--color-cream) 40%, transparent);
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 0.18s var(--ease-out-soft), color 0.18s var(--ease-out-soft);
+
+  &:hover {
+    text-decoration-color: var(--color-coral);
+  }
+}
+
+/* ---------- Surfaces ---------- */
+
+@utility panel {
+  background: rgb(9 13 16 / 0.72);
+  border: 1px solid color-mix(in oklab, var(--color-cream) 13%, transparent);
+  border-radius: 16px;
+}
+
+/* Fade the bottom of an illustrated scene into the page background */
+@utility fade-b {
+  mask-image: linear-gradient(to bottom, #000 70%, transparent);
+}
+
+/* ---------- Motion ---------- */
+
 @utility twinkle {
   animation: twinkle var(--dur, 4s) ease-in-out infinite;
   animation-delay: var(--delay, 0s);
@@ -90,10 +194,38 @@ body {
   50% { opacity: 1; }
 }
 
+@utility drift {
+  animation: drift 40s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50px); }
+}
+
+/* Scroll reveal (added by the v-reveal directive, only below the fold) */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s var(--ease-out-soft), transform 0.9s var(--ease-out-soft);
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
 html.motion-paused *,
 html.motion-paused *::before,
 html.motion-paused *::after {
   animation-play-state: paused !important;
+}
+
+html.motion-paused .reveal {
+  opacity: 1;
+  transform: none;
+  transition: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -107,10 +239,35 @@ html.motion-paused *::after {
     animation: none !important;
     transition-duration: 0.01ms !important;
   }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media print {
   header, footer, .no-print {
     display: none !important;
   }
+}
+
+/* ---------- Painted art (public/art, CC BY 4.0) ---------- */
+
+/* Pull the cool purple night grade toward the site's warm neutral black */
+@utility art-sky {
+  filter: saturate(0.55) brightness(0.72) contrast(1.05);
+}
+
+@utility art-land {
+  filter: saturate(0.45) sepia(0.3) brightness(0.78) contrast(1.08);
+}
+
+@utility art-front {
+  filter: saturate(0.35) sepia(0.2) brightness(0.45);
+}
+
+/* Cosmic Cliffs cover art: slightly warmer and darker to sit in the night palette */
+@utility art-cliffs {
+  filter: saturate(0.85) brightness(0.82) contrast(1.05);
 }

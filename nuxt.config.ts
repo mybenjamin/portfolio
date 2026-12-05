@@ -16,7 +16,7 @@ export default defineNuxtConfig({
     baseURL: '/',
     head: {
       htmlAttrs: { lang: 'en' },
-      meta: [{ name: 'theme-color', content: '#0b1023' }]
+      meta: [{ name: 'theme-color', content: '#070a0c' }]
     }
   },
 
@@ -57,8 +57,9 @@ export default defineNuxtConfig({
 
   fonts: {
     families: [
-      { name: 'Fraunces', provider: 'google', weights: [400, 600, 700], styles: ['normal', 'italic'] },
-      { name: 'Inter', provider: 'google', weights: [400, 500, 600] }
+      // Closest free match for the reference's Switzer (commercial) + its Space Mono labels
+      { name: 'Hanken Grotesk', provider: 'google', weights: [400, 500, 600] },
+      { name: 'Space Mono', provider: 'google', weights: [400] }
     ]
   }
 })
