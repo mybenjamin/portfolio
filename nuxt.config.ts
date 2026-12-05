@@ -1,0 +1,64 @@
+// https://nuxt.com/docs/api/configuration/nuxt-config
+import { caseStudies } from './app/data/site'
+
+export default defineNuxtConfig({
+  modules: [
+    '@nuxt/eslint',
+    '@nuxt/ui'
+  ],
+
+  devtools: {
+    enabled: true
+  },
+
+  app: {
+    // Served from the root of the custom domain (mybenjamin.dev)
+    baseURL: '/',
+    head: {
+      htmlAttrs: { lang: 'en' },
+      meta: [{ name: 'theme-color', content: '#0b1023' }]
+    }
+  },
+
+  css: ['~/assets/css/main.css'],
+
+  colorMode: {
+    preference: 'dark',
+    fallback: 'dark'
+  },
+
+  ui: {
+    eslint: {
+      rules: {
+        'no-unknown-classes': 'error',
+        'no-conflicting-classes': 'error',
+        'no-palette-colors': 'error'
+      }
+    }
+  },
+
+  compatibilityDate: '2026-06-30',
+
+  nitro: {
+    prerender: {
+      crawlLinks: true,
+      routes: ['/', '/about', ...caseStudies.map(c => `/work/${c.slug}`), '/sitemap.xml']
+    }
+  },
+
+  eslint: {
+    config: {
+      stylistic: {
+        commaDangle: 'never',
+        braceStyle: '1tbs'
+      }
+    }
+  },
+
+  fonts: {
+    families: [
+      { name: 'Fraunces', provider: 'google', weights: [400, 600, 700], styles: ['normal', 'italic'] },
+      { name: 'Inter', provider: 'google', weights: [400, 500, 600] }
+    ]
+  }
+})

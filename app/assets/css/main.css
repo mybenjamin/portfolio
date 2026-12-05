@@ -1,0 +1,116 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@theme static {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces', ui-serif, Georgia, serif;
+
+  /* Primary: warm "lantern" amber */
+  --color-sun-50: #fff7ed;
+  --color-sun-100: #feecd3;
+  --color-sun-200: #fcd5a5;
+  --color-sun-300: #f9b872;
+  --color-sun-400: #f59d4a;
+  --color-sun-500: #ee8530;
+  --color-sun-600: #d66a1f;
+  --color-sun-700: #b2511b;
+  --color-sun-800: #8e411d;
+  --color-sun-900: #74371b;
+  --color-sun-950: #3f1a0b;
+
+  /* Neutral: dusky night */
+  --color-night-50: #f6f2e9;
+  --color-night-100: #ebe5d8;
+  --color-night-200: #d4cdbf;
+  --color-night-300: #b0abb5;
+  --color-night-400: #8a87a0;
+  --color-night-500: #66657f;
+  --color-night-600: #4a4a66;
+  --color-night-700: #33354f;
+  --color-night-800: #212540;
+  --color-night-900: #151a32;
+  --color-night-950: #0b1023;
+
+  --color-moon: #f4ecd8;
+}
+
+:root {
+  --ui-radius: 0.75rem;
+}
+
+.dark {
+  --ui-bg: var(--color-night-950);
+  --ui-bg-muted: var(--color-night-900);
+  --ui-bg-elevated: var(--color-night-900);
+  --ui-bg-accented: var(--color-night-800);
+  --ui-text: var(--color-night-100);
+  --ui-text-highlighted: var(--color-moon);
+  --ui-text-muted: var(--color-night-300);
+  --ui-text-dimmed: var(--color-night-400);
+  --ui-border: color-mix(in oklab, var(--color-night-700) 70%, transparent);
+  --ui-border-accented: var(--color-night-600);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ui-bg);
+}
+
+::selection {
+  background: var(--color-sun-400);
+  color: var(--color-night-950);
+}
+
+@utility eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ui-text-muted);
+}
+
+@utility rule {
+  display: block;
+  height: 2px;
+  width: 4rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-sun-300), transparent);
+}
+
+/* Motion: paused by the header toggle or by the OS setting */
+@utility twinkle {
+  animation: twinkle var(--dur, 4s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+html.motion-paused *,
+html.motion-paused *::before,
+html.motion-paused *::after {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header, footer, .no-print {
+    display: none !important;
+  }
+}
