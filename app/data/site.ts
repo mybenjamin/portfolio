@@ -9,7 +9,7 @@ export const profile = {
   availability: 'Open to remote frontend and full stack roles',
   headline: 'I build fast, accessible front-ends for products people use every day.',
   intro:
-    'Software engineer in Cape Town with eight years of shipping Vue, Nuxt, Angular and TypeScript at scale — from a 1.7-million-user ecommerce platform to a crypto help centre and an AI support chatbot.',
+    'Software engineer in Cape Town with eight years of shipping Vue, Nuxt, Angular and TypeScript at scale, from a 1.7-million-user ecommerce platform to a crypto help centre and an AI support chatbot.',
   socials: [
     { label: 'LinkedIn', to: 'https://linkedin.com/in/yusufbenjamin/', icon: 'i-simple-icons-linkedin' },
     { label: 'GitHub', to: 'https://github.com/mybenjamin', icon: 'i-simple-icons-github' },
@@ -21,7 +21,7 @@ export const whatIDo = {
   title: 'A little about what I do',
   paragraphs: [
     'I’m a front-end focused engineer who likes owning a feature end to end: understanding the problem, shaping the UI, wiring up the APIs behind it, and keeping an eye on it after it ships.',
-    'Most of my work lives where product, performance and accessibility meet — checkout flows that can’t break, help centres that have to calm people down, and internal tools that quietly replace a spreadsheet and a lot of phone calls.'
+    'Most of my work lives where product, performance and accessibility meet: checkout flows that can’t break, help centres that have to calm people down, and internal tools that quietly replace a spreadsheet and a lot of phone calls.'
   ],
   pillars: [
     { icon: 'i-lucide-zap', title: 'Performance', text: 'Fast pages, lean bundles, and monitoring that catches regressions before customers do.' },
@@ -92,9 +92,9 @@ export const caseStudies: CaseStudy[] = [
           'Most of my feature work is in the parts of the site where a bug costs real money or real trust.'
         ],
         bullets: [
-          'Checkout — the last few steps between a full cart and a paid order.',
-          'Returns — making it straightforward for customers to send items back.',
-          'Authentication — sign-in and account flows that are secure without being painful.',
+          'Checkout: the last few steps between a full cart and a paid order.',
+          'Returns: making it straightforward for customers to send items back.',
+          'Authentication: sign-in and account flows that are secure without being painful.',
           'Custom UI components shared across the storefront.'
         ]
       },
@@ -124,7 +124,7 @@ export const caseStudies: CaseStudy[] = [
     summary:
       'Sole web engineer in my pod: I owned Luno’s help centre end to end, added live chat, and built the Toshi AI chatbot.',
     lede:
-      'Luno is a crypto platform where people buy, sell and learn about digital currencies. When something goes wrong with money, the help centre is the first place people go — so it has to be clear, fast and calming.',
+      'Luno is a crypto platform where people buy, sell and learn about digital currencies. When something goes wrong with money, the help centre is the first place people go, so it has to be clear, fast and calming.',
     stats: [
       { value: 'Sole', label: 'web engineer in the product pod' },
       { value: 'Toshi', label: 'AI chatbot built on the ADA platform' },
@@ -147,7 +147,7 @@ export const caseStudies: CaseStudy[] = [
       {
         title: 'Live chat and the Toshi chatbot',
         body: [
-          'I integrated a third-party live chat platform into the help experience, then built Toshi — an AI-powered support chatbot on the ADA platform — to answer common questions instantly and hand off to people when needed.'
+          'I integrated a third-party live chat platform into the help experience, then built Toshi, an AI-powered support chatbot on the ADA platform, to answer common questions instantly and hand off to people when needed.'
         ]
       },
       {
@@ -290,5 +290,5 @@ export const certifications = ['Microsoft Certified Professional']
 export const lookingFor = [
   'A tech-first company building internal tools or a genuinely interesting product.',
   'Remote work, with a team whose culture and values line up with mine.',
-  'Room to drive projects to success — not just close tickets.'
+  'Room to drive projects to success, not just close tickets.'
 ]

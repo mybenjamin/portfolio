@@ -181,7 +181,7 @@ const layer = ref('rest')
       aria-labelledby="what-title"
     >
       <div class="bp-shell">
-        <div class="bp-head">
+        <div class="bp-head bp-head--top">
           <h2 id="what-title">
             What I do
           </h2>
@@ -196,10 +196,9 @@ const layer = ref('rest')
         </div>
         <ul class="bp-elevation">
           <li
-            v-for="(p, i) in whatIDo.pillars"
+            v-for="p in whatIDo.pillars"
             :key="p.title"
           >
-            <span class="bp-num">{{ pad(i + 1) }}</span>
             <h3>{{ p.title }}</h3>
             <p>{{ p.text }}</p>
           </li>

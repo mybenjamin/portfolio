@@ -16,6 +16,7 @@ h3 { color: var(--color-ink); }
 .bp-head p { max-width: 46ch; color: var(--color-ink-2); }
 @media (min-width: 60rem) {
   .bp-head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; }
+  .bp-head--top { align-items: start; }
 }
 .bp-grid { background-image:
     linear-gradient(var(--color-grid-2) 1px, transparent 1px), linear-gradient(90deg, var(--color-grid-2) 1px, transparent 1px),

@@ -40,7 +40,7 @@ onBeforeUnmount(() => io?.disconnect())
       <div class="bp-shell bp-case-grid">
         <div>
           <p class="bp-label">
-            Case study {{ pad(index + 1) }} of {{ pad(caseStudies.length) }}, {{ study.category.toLowerCase() }}
+            {{ study.company }}, case study {{ pad(index + 1) }} of {{ pad(caseStudies.length) }}
           </p>
           <h1 class="bp-case-title">
             {{ study.title }}
@@ -78,10 +78,6 @@ onBeforeUnmount(() => io?.disconnect())
             :key="s.label"
           >
             <b class="bp-stat-value">{{ s.value }}</b>
-            <div
-              class="bp-dim"
-              aria-hidden="true"
-            />
             <span class="bp-stat-label">{{ s.label }}</span>
           </li>
         </ul>
@@ -184,7 +180,7 @@ onBeforeUnmount(() => io?.disconnect())
 
 .bp-stats { display: grid; gap: var(--space-xl) var(--gap-columns); margin: var(--space-xl) 0 0; padding: 0; list-style: none; }
 @media (min-width: 48rem) { .bp-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.bp-stats li { display: grid; gap: var(--space-sm); align-content: start; }
+.bp-stats li { display: grid; gap: var(--space-sm); align-content: start; padding-top: var(--space-md); border-top: var(--rule-heavy) solid var(--color-rule); }
 .bp-stat-value { font: 600 clamp(1.75rem, 3vw, 3rem)/1.05 var(--font-display); letter-spacing: var(--tracking-display); text-transform: uppercase; color: var(--color-ink); overflow-wrap: break-word; min-width: 0; }
 .bp-stat-label { color: var(--color-ink-2); }
 
