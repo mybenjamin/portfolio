@@ -1,9 +1,26 @@
 <script setup lang="ts">
-import { caseStudies, chapters, profile, skills, whatIDo } from '~/data/site'
+import { caseStudies, certifications, chapters, profile, skills, whatIDo } from '~/data/site'
 
 useSeoMeta({ ogTitle: `${profile.name} · ${profile.role}` })
 
+const pad = (n: number) => String(n).padStart(2, '0')
+
+/* the career as one measured run, first year to now */
 const timeline = [...chapters].reverse()
+const startYear = (period: string) => Number.parseInt(period, 10)
+const first = startYear(timeline[0]!.period)
+const now = new Date().getFullYear()
+const span = Math.max(now - first, 1)
+const ticks = timeline.map(c => ({ year: startYear(c.period), at: ((startYear(c.period) - first) / span) * 100 }))
+
+/* the hero drawing's read-out, in words */
+const layers: Record<string, string> = {
+  rest: 'All three',
+  ui: 'UI, Nuxt',
+  bff: 'BFF, NestJS',
+  apis: 'Internal APIs'
+}
+const layer = ref('rest')
 </script>
 
 <template>
@@ -11,276 +28,356 @@ const timeline = [...chapters].reverse()
     <!-- Hero -->
     <section
       id="hero"
-      class="relative isolate flex min-h-svh items-center overflow-hidden"
+      class="bp-hero"
       aria-labelledby="hero-title"
     >
-      <ValleyScene
-        eager
-        :sink="0.2"
-        class="-z-10"
-      >
-        <div class="absolute top-[-8%] right-[-62%] w-[min(120vw,1150px)] opacity-80 sm:right-[-16%] sm:opacity-100 lg:right-[-8%]">
-          <PlanetOrb
-            kind="gas"
-            :hue="32"
-            :seed="7"
-            ring
-            :tilt="-9"
-            class="block w-full"
-          />
-        </div>
-      </ValleyScene>
-      <div class="absolute inset-y-0 left-0 -z-10 w-2/3 bg-linear-to-r from-void/70 to-transparent" />
-
-      <div class="shell pt-32 pb-44">
-        <div class="max-w-[12.5em] text-[clamp(2.5rem,4.4vw,5.25rem)]">
-          <h1
-            id="hero-title"
-            class="display-1"
-          >
-            {{ profile.headline }}
+      <div class="bp-shell bp-hero-grid">
+        <div class="bp-hero-copy">
+          <h1 id="hero-title">
+            Fast, accessible front-ends
           </h1>
+          <p class="bp-lead bp-hero-lead">
+            Software engineer in Cape Town. {{ profile.availability }}.
+          </p>
+          <div class="bp-actions bp-hero-actions">
+            <a
+              :href="`mailto:${profile.email}`"
+              class="bp-btn bp-btn--primary"
+            >Email me</a>
+            <NuxtLink
+              to="#work"
+              class="bp-btn"
+            >
+              See the work
+            </NuxtLink>
+          </div>
         </div>
-        <p class="mt-6 max-w-[540px] text-pretty">
-          {{ profile.intro }}
-        </p>
-        <div class="mt-9 flex flex-wrap gap-3">
-          <UButton
-            to="#work"
-            size="xl"
-            label="Explore my work"
-            class="h-12 px-6 text-base"
-          />
-          <UButton
-            to="#contact"
-            size="xl"
-            color="neutral"
-            variant="outline"
-            label="Get in touch"
-            class="h-12 px-6 text-base"
-          />
-        </div>
+
+        <figure class="bp-fig bp-hero-fig">
+          <div class="bp-grid bp-hero-stage">
+            <HairlineStage
+              name="stack"
+              label="An isometric drawing of the Superbalist storefront in three layers: internal APIs, the NestJS BFF and the Nuxt UI. Point at a layer to open the stack there."
+              @read="layer = $event"
+            />
+          </div>
+          <dl class="bp-block bp-hero-block">
+            <div>
+              <dt>Drawing</dt>
+              <dd>Superbalist storefront</dd>
+            </div>
+            <div>
+              <dt>Layer</dt>
+              <dd aria-live="polite">
+                {{ layers[layer] ?? layer }}
+              </dd>
+            </div>
+            <div>
+              <dt>Scale</dt>
+              <dd class="bp-num">
+                {{ caseStudies[0]!.stats[0]!.value }} users
+              </dd>
+            </div>
+          </dl>
+          <figcaption class="bp-sr">
+            Point at a layer to open the stack there.
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- What I do -->
+    <!-- The span of the career, measured -->
     <section
-      id="about"
-      class="relative isolate -mt-24 overflow-hidden"
-      aria-labelledby="what-title"
+      class="bp-section bp-band"
+      aria-labelledby="span-title"
     >
-      <SkyScene
-        sky
-        :seed="19"
-        :hue="30"
-        :height="1100"
-        :horizon="0.8"
-        :planets="[
-          { x: 0.5, y: 0.9, r: 380, kind: 'gas', ring: true, tilt: -3 },
-          { x: 0.14, y: 0.28, r: 52, kind: 'ocean', hue: 205 },
-          { x: 0.83, y: 0.45, r: 24, kind: 'rocky', hue: 12 }
-        ]"
-        class="-z-10"
-      />
-      <div class="absolute inset-x-0 top-0 -z-10 h-48 bg-linear-to-b from-(--ui-bg) to-transparent" />
-
-      <div class="shell flex min-h-[110svh] flex-col items-center pt-36 pb-[44svh] text-center">
+      <div class="bp-shell">
         <h2
-          id="what-title"
-          v-reveal
-          class="display-2"
+          id="span-title"
+          class="bp-span-figure"
         >
-          {{ whatIDo.title }}
+          {{ span }} years
         </h2>
-        <div class="mt-6 max-w-[600px] space-y-4">
-          <p
-            v-for="(p, i) in whatIDo.paragraphs"
-            :key="p"
-            v-reveal="0.05 * (i + 1)"
-            class="text-pretty"
-          >
-            {{ p }}
-          </p>
+        <div
+          v-reveal
+          class="bp-dim bp-span-dim"
+          aria-hidden="true"
+        />
+        <div class="bp-dim-ends">
+          <span class="bp-num">{{ first }}</span>
+          <span class="bp-num">{{ now }}</span>
         </div>
-        <ul class="mt-12 grid max-w-4xl gap-8 text-left sm:grid-cols-3 sm:gap-6">
-          <li
-            v-for="(p, i) in whatIDo.pillars"
-            :key="p.title"
-            v-reveal="0.08 * i"
-            class="border-t border-line pt-5"
-          >
-            <p class="flex items-center gap-2 text-cream">
-              <UIcon
-                :name="p.icon"
-                class="size-4 text-coral"
-              />
-              {{ p.title }}
-            </p>
-            <p class="mt-2 text-[14.5px] leading-normal text-sage">
-              {{ p.text }}
-            </p>
-          </li>
-        </ul>
+        <p class="bp-lead bp-span-lead">
+          {{ profile.intro }}
+        </p>
       </div>
     </section>
 
     <!-- Work -->
     <section
       id="work"
-      class="relative isolate"
+      class="bp-section"
       aria-labelledby="work-title"
     >
-      <SkyScene
-        :seed="3"
-        :height="1600"
-        :ridges="false"
-        :milky-way="false"
-        :stars="140"
-        :haze="false"
-        :fade="false"
-        class="-z-10"
-      />
-      <div
-        class="absolute inset-y-0 right-0 -z-10 hidden w-1/2 lg:block"
-        aria-hidden="true"
-      >
-        <div class="sticky top-0 h-svh">
-          <SkyScene
-            :seed="13"
-            :hue="32"
-            :height="1000"
-            :ridges="false"
-            :stars="0"
-            :milky-way="false"
-            cliff
-            :fade="false"
-          />
+      <div class="bp-shell">
+        <div class="bp-head">
+          <h2 id="work-title">
+            Selected work
+          </h2>
+          <p>Three case studies, newest first: what each team needed, and the part I built.</p>
         </div>
-      </div>
-
-      <div class="shell py-28 sm:py-36">
-        <div class="max-w-[640px]">
-          <SectionHeading
-            id="work-title"
-            title="Selected work"
-            intro="Three chapters of my career, told as case studies: what the product was, what I owned, and what I shipped."
-          />
-          <div class="mt-14 space-y-10 lg:space-y-40">
-            <div
-              v-for="(s, i) in caseStudies"
-              :key="s.slug"
-              v-reveal
+        <table class="bp-register bp-work">
+          <thead>
+            <tr>
+              <th scope="col">
+                No.
+              </th>
+              <th scope="col">
+                Project
+              </th>
+              <th scope="col">
+                Field
+              </th>
+              <th scope="col">
+                Years
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              v-for="(c, i) in caseStudies"
+              :key="c.slug"
+              class="bp-row-link"
             >
-              <CaseStudyCard
-                :study="s"
-                :index="i"
-              />
-            </div>
+              <td class="bp-num">
+                {{ pad(i + 1) }}
+              </td>
+              <td>
+                <h3 class="bp-work-company">
+                  <NuxtLink :to="`/work/${c.slug}`">
+                    {{ c.company }}
+                  </NuxtLink>
+                </h3>
+                <p class="bp-work-title">
+                  {{ c.title }}
+                </p>
+              </td>
+              <td class="bp-work-field">
+                {{ c.category }}
+              </td>
+              <td class="bp-work-years">
+                {{ c.period }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- What I do -->
+    <section
+      id="about"
+      class="bp-section"
+      aria-labelledby="what-title"
+    >
+      <div class="bp-shell">
+        <div class="bp-head">
+          <h2 id="what-title">
+            What I do
+          </h2>
+          <div class="bp-what-copy">
+            <p
+              v-for="p in whatIDo.paragraphs"
+              :key="p"
+            >
+              {{ p }}
+            </p>
           </div>
         </div>
+        <ul class="bp-elevation">
+          <li
+            v-for="(p, i) in whatIDo.pillars"
+            :key="p.title"
+          >
+            <span class="bp-num">{{ pad(i + 1) }}</span>
+            <h3>{{ p.title }}</h3>
+            <p>{{ p.text }}</p>
+          </li>
+        </ul>
       </div>
     </section>
 
     <!-- Experience -->
     <section
       id="experience"
-      class="relative isolate overflow-hidden"
+      class="bp-section bp-band"
       aria-labelledby="exp-title"
     >
-      <div class="absolute inset-x-0 top-0 -z-10 h-[max(118svh,820px)]">
-        <SkyScene
-          sky
-          :seed="29"
-          :hue="30"
-          :height="1000"
-          :horizon="0.84"
-          :planets="[{ x: 0.66, y: 0.58, r: 160, kind: 'gas', ring: true, tilt: -6 }]"
-          arches
-          shafts
-        />
-      </div>
-      <div class="absolute inset-x-0 top-0 -z-10 h-40 bg-linear-to-b from-(--ui-bg) to-transparent" />
-      <div class="absolute inset-y-0 left-0 -z-10 w-1/2 bg-linear-to-r from-void/70 to-transparent" />
-
-      <div class="shell pt-32 pb-24 sm:pt-40">
-        <div class="max-w-md">
-          <p
-            v-reveal
-            class="eyebrow"
-          >
+      <div class="bp-shell">
+        <div class="bp-head">
+          <h2 id="exp-title">
             How I got here
-          </p>
-          <h2
-            id="exp-title"
-            v-reveal
-            class="mt-4 display-3"
-          >
-            Eight years, four teams, one through-line
           </h2>
-          <p
-            v-reveal="0.05"
-            class="mt-5 text-pretty"
-          >
+          <p>
             I started in consulting, building Vue front-ends and admin tools for clients, then moved into product teams where I could own what I ship.
+            <NuxtLink
+              to="/about"
+              class="bp-link"
+            >The longer version</NuxtLink>
           </p>
-          <p
-            v-reveal="0.1"
-            class="mt-4 text-pretty"
-          >
-            The common thread: interfaces that have to work for a lot of people, the first time.
-          </p>
-          <NuxtLink
-            v-reveal="0.15"
-            to="/about"
-            class="mt-6 inline-block text-sm link-line"
-          >
-            Read the longer version →
-          </NuxtLink>
         </div>
 
-        <ol class="mt-[clamp(12rem,calc(118svh_-_40rem),30rem)] grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
-          <li
-            v-for="(c, i) in timeline"
-            :key="c.company"
-            v-reveal="0.06 * i"
+        <div
+          class="bp-run"
+          aria-hidden="true"
+        >
+          <div class="bp-dim" />
+          <span
+            v-for="t in ticks"
+            :key="t.year"
+            class="bp-run-tick"
+            :style="{ left: `${t.at}%` }"
           >
-            <p class="flex items-center gap-2 text-[15px] text-cream">
-              <span class="size-1.5 rounded-full bg-coral" />
-              {{ c.label === 'Now' ? 'Now' : c.label }} · {{ c.company }}
+            <span class="bp-num">{{ t.year }}</span>
+          </span>
+        </div>
+
+        <ol class="bp-stages">
+          <li
+            v-for="c in timeline"
+            :key="c.company"
+          >
+            <span class="bp-num bp-stage-years">{{ c.period }}</span>
+            <h3>{{ c.company }}</h3>
+            <p class="bp-stage-title">
+              {{ c.title }}
             </p>
-            <p class="mt-2 font-mono text-[11px] tracking-[0.06em] text-sage uppercase">
-              {{ c.period }} · {{ c.role }}
-            </p>
-            <p class="mt-3 text-[14.5px] leading-normal text-sage">
-              {{ c.title }}. {{ c.pickedUp }}.
+            <p class="bp-label">
+              Picked up: {{ c.pickedUp }}
             </p>
           </li>
         </ol>
+      </div>
+    </section>
 
-        <div
-          v-reveal
-          class="mt-20 border-t border-line pt-8"
-        >
-          <p class="eyebrow">
+    <!-- Toolkit -->
+    <section
+      id="toolkit"
+      class="bp-section"
+      aria-labelledby="tools-title"
+    >
+      <div class="bp-shell">
+        <div class="bp-head">
+          <h2 id="tools-title">
             Toolkit
-          </p>
-          <dl class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
-            <div
+          </h2>
+          <p>What I reach for day to day, and what I’ve shipped with before.</p>
+        </div>
+        <table class="bp-register bp-tools">
+          <thead>
+            <tr>
+              <th scope="col">
+                Group
+              </th>
+              <th scope="col">
+                Tools
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
               v-for="g in skills"
               :key="g.group"
             >
-              <dt class="text-[15px] text-cream">
+              <th
+                scope="row"
+                class="bp-tools-group"
+              >
                 {{ g.group }}
-              </dt>
-              <dd class="mt-2 text-[14px] leading-relaxed text-sage">
-                {{ g.items.join(' · ') }}
-              </dd>
-            </div>
-          </dl>
-        </div>
+              </th>
+              <td>{{ g.items.join(', ') }}</td>
+            </tr>
+            <tr>
+              <th
+                scope="row"
+                class="bp-tools-group"
+              >
+                Certification
+              </th>
+              <td>{{ certifications.join(', ') }}</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
     <ContactSection />
   </div>
 </template>
+
+<style>
+/* hero: copy on the left, the drawing on the right; one screen at 1280 x 800 */
+.bp-hero { padding: var(--space-2xl) 0 var(--section-gap-s); }
+.bp-hero-grid { display: grid; gap: var(--space-xl) var(--gap-columns); align-items: center; }
+@media (min-width: 60rem) {
+  .bp-hero-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
+  .bp-hero { min-height: calc(100svh - var(--ui-header-height)); display: grid; align-items: center; padding-block: var(--space-xl); }
+}
+.bp-hero h1 { text-wrap: balance; font-size: clamp(2.75rem, 4.6vw + 0.5rem, 5rem); max-width: 11ch; border-top: var(--rule-hair) solid var(--color-rule); padding-top: var(--space-lg); }
+.bp-hero-lead { margin-top: var(--space-lg); }
+.bp-hero-actions { margin-top: var(--space-xl); }
+.bp-hero-fig { margin: 0; padding: var(--sheet-inset); }
+.bp-hero-stage { max-width: 520px; margin-inline: auto; }
+.bp-hero-block { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--space-md); }
+@media (max-width: 30rem) { .bp-hero-block { grid-template-columns: minmax(0, 1fr); } }
+
+/* the span */
+.bp-span-figure { font-size: clamp(4rem, 12vw, 10rem); line-height: 0.9; max-width: none; font-variant-numeric: tabular-nums; }
+.bp-span-dim { margin-top: var(--space-xl); }
+.bp-span-lead { margin-top: var(--space-xl); max-width: 52ch; }
+
+/* work register */
+.bp-work-company { font-size: var(--text-title); }
+.bp-work-company a { color: inherit; text-decoration: none; }
+.bp-work-title { margin-top: var(--space-2xs); color: var(--color-ink-2); max-width: 44ch; }
+.bp-work-field, .bp-work-years { color: var(--color-ink-2); font-size: var(--text-sm); }
+.bp-work td:first-child { width: 4.5rem; }
+@media (max-width: 48rem) {
+  .bp-work thead { display: none; }
+  .bp-work tr { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); border-top: var(--rule-hair) solid var(--color-rule-2); }
+  .bp-work td { border: 0 !important; padding-block: var(--space-xs); }
+  .bp-work td:first-child { grid-row: span 3; width: auto; padding-top: var(--space-md); }
+  .bp-work td:nth-child(2) { padding-top: var(--space-md); }
+  .bp-work td:last-child { padding-bottom: var(--space-md); }
+}
+
+/* what I do: three elevations parted by heavy lines */
+.bp-what-copy { display: grid; gap: var(--space-md); }
+.bp-elevation { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-top: var(--rule-heavy) solid var(--color-rule); }
+.bp-elevation li { padding: var(--space-lg) 0; display: grid; gap: var(--space-xs); align-content: start; }
+.bp-elevation li + li { border-top: var(--rule-hair) solid var(--color-rule-2); }
+@media (min-width: 48rem) {
+  .bp-elevation { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bp-elevation li { padding: var(--space-lg) var(--space-lg) 0; }
+  .bp-elevation li:first-child { padding-left: 0; }
+  .bp-elevation li + li { border-top: 0; border-left: var(--rule-heavy) solid var(--color-rule); }
+}
+
+/* experience: one measured run, then the stages */
+.bp-run { position: relative; margin-top: var(--space-2xl); padding-top: var(--space-xl); }
+.bp-run-tick { position: absolute; top: 0; transform: translateX(-50%); }
+.bp-run-tick::after { content: ""; position: absolute; left: 50%; top: calc(var(--space-xl) - var(--space-sm)); width: var(--rule-hair); height: var(--space-lg); background: var(--color-rule); }
+.bp-run-tick:first-of-type { transform: none; }
+.bp-run-tick:first-of-type::after { left: 0; }
+.bp-stages { display: grid; gap: var(--space-xl) var(--gap-columns); margin: var(--space-xl) 0 0; padding: 0; list-style: none; }
+@media (min-width: 48rem) { .bp-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .bp-stages { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.bp-stages li { display: grid; gap: var(--space-xs); align-content: start; }
+.bp-stage-years { font-size: var(--text-sm); }
+.bp-stage-title { color: var(--color-ink-2); }
+@media (max-width: 40rem) { .bp-run { display: none; } }
+
+/* toolkit */
+.bp-tools th.bp-tools-group { width: 28%; padding: var(--space-md); font-size: var(--text-md); font-weight: 500; color: var(--color-ink); border-bottom: 0; border-top: var(--rule-hair) solid var(--color-rule-2); vertical-align: top; }
+.bp-tools td { color: var(--color-ink-2); }
+</style>

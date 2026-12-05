@@ -26,7 +26,7 @@ useSeoMeta({
     <div id="top" />
     <a
       href="#main"
-      class="sr-only z-50 rounded-md bg-primary px-3 py-2 text-inverted focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      class="bp-skip"
     >Skip to content</a>
     <SiteHeader />
     <UMain id="main">

@@ -28,10 +28,6 @@ All copy lives in [`app/data/site.ts`](app/data/site.ts): profile, case studies,
 
 Pushing to `main` runs `.github/workflows/deploy.yml`, which lints, runs `npm run generate`, and publishes `.output/public` to GitHub Pages. The custom domain is set by `public/CNAME`.
 
-## Art credits
+## Design
 
-Background art is adapted (resized, night-graded, converted to WebP) from CC BY 4.0 works — see [`public/art/CREDITS.md`](public/art/CREDITS.md):
-
-- Valley layers: “Free Valley Background” by **LudicArts** (OpenGameArt)
-- Night sky: “Three Sky Backgrounds” by **KokoroReflections** (OpenGameArt)
-- “Cosmic Cliffs” in Carina: **NASA, ESA, CSA, and STScI** (ESA/Webb)
+The Blueprint theme (Prussian-blue sheet, white line ink, Chakra Petch over IBM Plex) lives in `app/assets/css/` (`tokens.css`, `base.css`, `blueprint.css`). The hero drawing is a [Hairline](https://www.npmjs.com/package/@lucasmarkes/hairline) figure: see [`hairline/README.md`](hairline/README.md).

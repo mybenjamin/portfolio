@@ -59,7 +59,7 @@ export const caseStudies: CaseStudy[] = [
     company: 'Superbalist',
     role: 'Software Engineer',
     period: 'April 2023 – Present',
-    category: 'Ecommerce · Frontend & BFF',
+    category: 'Ecommerce, frontend and BFF',
     status: 'Current',
     title: 'Keeping a 1.7-million-user store fast, stable and accessible',
     summary:
@@ -69,7 +69,7 @@ export const caseStudies: CaseStudy[] = [
     stats: [
       { value: '1.7M', label: 'active users on the platform' },
       { value: 'Nuxt + NestJS', label: 'frontend and BFF I build on' },
-      { value: 'Checkout · Returns · Auth', label: 'core flows I deliver' }
+      { value: 'Checkout, returns, auth', label: 'core flows I deliver' }
     ],
     facts: [
       { label: 'Company', value: 'Superbalist' },
@@ -119,7 +119,7 @@ export const caseStudies: CaseStudy[] = [
     company: 'Luno',
     role: 'Software Engineer',
     period: 'September 2021 – February 2023',
-    category: 'Fintech · Help centre & AI support',
+    category: 'Fintech, help centre and AI support',
     title: 'Owning the help centre for a global crypto platform',
     summary:
       'Sole web engineer in my pod: I owned Luno’s help centre end to end, added live chat, and built the Toshi AI chatbot.',
@@ -164,7 +164,7 @@ export const caseStudies: CaseStudy[] = [
     company: 'IOCO (EOH)',
     role: 'Software Engineer',
     period: 'March 2018 – October 2020',
-    category: 'Consulting · Client & internal tools',
+    category: 'Consulting, client and internal tools',
     title: 'Replacing manual processes with web tools for many clients',
     summary:
       'Two and a half years of consulting work: booking systems, admin portals and internal tools that replaced paper and spreadsheets.',
@@ -173,7 +173,7 @@ export const caseStudies: CaseStudy[] = [
     stats: [
       { value: '5+', label: 'client projects delivered' },
       { value: 'Vue.js', label: 'front-ends and admin portals' },
-      { value: 'Manual → digital', label: 'processes automated' }
+      { value: 'Manual to digital', label: 'processes automated' }
     ],
     facts: [
       { label: 'Company', value: 'IOCO (formerly EOH)' },

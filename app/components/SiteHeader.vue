@@ -6,24 +6,10 @@ const route = useRoute()
 const open = ref(false)
 
 const links = [
-  { label: 'Work', to: '/#work', description: 'Three case studies', match: (p: string) => p.startsWith('/work') },
-  { label: 'Experience', to: '/#experience', description: 'How I got here', match: () => false },
-  { label: 'About', to: '/about', description: 'The longer version', match: (p: string) => p === '/about' }
+  { label: 'Work', to: '/#work', match: (p: string) => p.startsWith('/work') },
+  { label: 'Experience', to: '/#experience', match: () => false },
+  { label: 'About', to: '/about', match: (p: string) => p === '/about' }
 ]
-
-const y = ref(0)
-function onScroll() {
-  y.value = window.scrollY
-}
-onMounted(() => {
-  onScroll()
-  window.addEventListener('scroll', onScroll, { passive: true })
-})
-onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
-
-const scrolled = computed(() => y.value > 24)
-// On the home page the hero carries its own CTA, so the header one waits
-const showCta = computed(() => route.path !== '/' || y.value > 420)
 
 watch(() => route.fullPath, () => {
   open.value = false
@@ -31,134 +17,106 @@ watch(() => route.fullPath, () => {
 </script>
 
 <template>
-  <header
-    class="fixed inset-x-0 top-0 z-40 h-(--ui-header-height) border-b transition-[background-color,border-color,backdrop-filter] duration-300"
-    :class="scrolled ? 'border-hairline bg-void/70 backdrop-blur-xl backdrop-saturate-150' : 'border-transparent bg-transparent'"
-  >
-    <div class="shell flex h-full items-center justify-between gap-6">
+  <header class="bp-header">
+    <div class="bp-shell bp-header-row">
       <NuxtLink
         to="/"
-        class="group flex items-center gap-3 py-1.5 text-cream"
-        :aria-label="`${profile.name}, home`"
+        class="bp-wordmark"
       >
-        <AppLogo class="size-7 shrink-0 transition-transform duration-500 group-hover:rotate-[20deg]" />
-        <span class="hidden text-[13px] tracking-[0.32em] uppercase sm:inline">{{ profile.name }}</span>
-        <span class="text-[13px] tracking-[0.32em] uppercase sm:hidden">YB</span>
-        <span class="-ml-1.5 mb-1.5 size-1 self-end rounded-full bg-coral" />
+        {{ profile.name }}
       </NuxtLink>
 
       <nav
         aria-label="Main"
-        class="hidden items-center gap-7 md:flex"
+        class="bp-nav"
       >
         <NuxtLink
           v-for="l in links"
           :key="l.to"
           :to="l.to"
-          class="relative py-2.5 font-mono text-xs tracking-[0.06em] text-cream uppercase transition-colors hover:text-coral-hi"
+          class="bp-nav-link"
           :aria-current="l.match(route.path) ? 'page' : undefined"
         >
           {{ l.label }}
-          <span
-            v-if="l.match(route.path)"
-            class="absolute -bottom-0.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-cream"
-          />
         </NuxtLink>
-        <span class="h-4 w-px bg-line" />
         <button
           type="button"
-          class="flex items-center gap-2 py-2.5 font-mono text-xs tracking-[0.06em] text-cream uppercase transition-colors hover:text-coral-hi"
+          class="bp-nav-link"
           :aria-pressed="paused"
           @click="toggle"
         >
-          <UIcon
-            :name="paused ? 'i-lucide-play' : 'i-lucide-pause'"
-            class="size-3.5"
-          />
           {{ paused ? 'Play motion' : 'Pause motion' }}
         </button>
-        <Transition
-          enter-active-class="transition duration-300"
-          enter-from-class="opacity-0 translate-y-1"
-          leave-active-class="transition duration-200"
-          leave-to-class="opacity-0"
-        >
-          <UButton
-            v-if="showCta"
-            to="/#contact"
-            label="Get in touch"
-            class="h-10 rounded-[10px] px-4 text-[15px]"
-          />
-        </Transition>
+        <a
+          :href="`mailto:${profile.email}`"
+          class="bp-btn bp-btn--small"
+        >Email me</a>
       </nav>
 
-      <div class="flex items-center gap-3 md:hidden">
-        <button
-          type="button"
-          class="grid size-10 place-items-center text-cream"
-          :aria-label="paused ? 'Play motion' : 'Pause motion'"
-          :aria-pressed="paused"
-          @click="toggle"
+      <button
+        type="button"
+        class="bp-btn bp-btn--small bp-menu-button"
+        :aria-expanded="open"
+        aria-controls="mobile-menu"
+        @click="open = !open"
+      >
+        {{ open ? 'Close' : 'Menu' }}
+      </button>
+    </div>
+
+    <nav
+      v-show="open"
+      id="mobile-menu"
+      aria-label="Mobile"
+      class="bp-mobile"
+    >
+      <div class="bp-shell">
+        <NuxtLink
+          v-for="l in links"
+          :key="l.to"
+          :to="l.to"
+          class="bp-mobile-link"
+          :aria-current="l.match(route.path) ? 'page' : undefined"
+          @click="open = false"
         >
-          <UIcon
-            :name="paused ? 'i-lucide-play' : 'i-lucide-pause'"
-            class="size-4"
-          />
-        </button>
-        <USlideover
-          v-model:open="open"
-          title="Menu"
-          :ui="{ content: 'bg-void ring-line', header: 'border-hairline', title: 'eyebrow', body: 'flex flex-col' }"
-        >
+          {{ l.label }}
+        </NuxtLink>
+        <div class="bp-mobile-foot">
+          <a
+            :href="`mailto:${profile.email}`"
+            class="bp-btn bp-btn--primary"
+          >Email me</a>
           <button
             type="button"
-            class="flex items-center gap-3 py-2 font-mono text-xs tracking-[0.06em] text-cream uppercase"
-            aria-label="Open menu"
+            class="bp-btn"
+            :aria-pressed="paused"
+            @click="toggle"
           >
-            Menu
-            <span class="flex w-5 flex-col gap-1.5">
-              <span class="h-px w-full bg-cream" />
-              <span class="h-px w-full bg-cream" />
-            </span>
+            {{ paused ? 'Play motion' : 'Pause motion' }}
           </button>
-
-          <template #body>
-            <nav
-              aria-label="Mobile"
-              class="flex flex-col"
-            >
-              <NuxtLink
-                v-for="l in links"
-                :key="l.to"
-                :to="l.to"
-                class="border-b border-hairline py-5"
-                @click="open = false"
-              >
-                <span class="block text-4xl tracking-tight text-cream">{{ l.label }}</span>
-                <span class="eyebrow">{{ l.description }}</span>
-              </NuxtLink>
-            </nav>
-            <UButton
-              to="/#contact"
-              label="Get in touch"
-              size="xl"
-              block
-              class="mt-8 h-12"
-              @click="open = false"
-            />
-            <div class="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-10">
-              <a
-                v-for="s in profile.socials"
-                :key="s.to"
-                :href="s.to"
-                target="_blank"
-                rel="noopener"
-                class="link-line text-sm"
-              >{{ s.label }} ↗</a>
-            </div>
-          </template>
-        </USlideover>
+        </div>
       </div>
-    </div>
+    </nav>
   </header>
 </template>
+
+<style>
+.bp-header { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule-2); }
+.bp-header-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); height: var(--ui-header-height); }
+.bp-wordmark { font: 600 var(--text-lg)/1 var(--font-display); letter-spacing: var(--tracking-display); text-transform: uppercase; color: var(--color-ink); text-decoration: none; }
+.bp-wordmark:focus-visible, .bp-nav-link:focus-visible, .bp-mobile-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.bp-nav { display: none; align-items: center; gap: var(--space-lg); }
+.bp-nav-link { white-space: nowrap; padding: var(--space-xs) 0; background: none; border: 0; color: var(--color-ink-2); font: 500 var(--text-sm)/1 var(--font-body); text-decoration: none; cursor: pointer;
+  text-underline-offset: 0.35em; transition: color var(--dur-short) var(--ease-out); }
+.bp-nav-link:hover { color: var(--color-ink); text-decoration: underline; text-decoration-thickness: 1px; }
+.bp-nav-link[aria-current="page"] { color: var(--color-ink); text-decoration: underline; text-decoration-thickness: 1px; }
+.bp-menu-button { display: inline-flex; }
+@media (min-width: 48rem) {
+  .bp-nav { display: flex; }
+  .bp-menu-button, .bp-mobile { display: none !important; }
+}
+.bp-mobile { border-top: var(--rule-hair) solid var(--color-rule-2); padding-bottom: var(--space-lg); }
+.bp-mobile-link { display: block; padding: var(--space-md) 0; border-bottom: var(--rule-hair) solid var(--color-rule-2);
+  font: 500 var(--text-xl)/1.2 var(--font-body); color: var(--color-ink); text-decoration: none; }
+.bp-mobile-foot { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); }
+</style>

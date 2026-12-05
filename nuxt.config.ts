@@ -16,7 +16,7 @@ export default defineNuxtConfig({
     baseURL: '/',
     head: {
       htmlAttrs: { lang: 'en' },
-      meta: [{ name: 'theme-color', content: '#070a0c' }]
+      meta: [{ name: 'theme-color', content: '#1c3d70' }]
     }
   },
 
@@ -57,9 +57,9 @@ export default defineNuxtConfig({
 
   fonts: {
     families: [
-      // Closest free match for the reference's Switzer (commercial) + its Space Mono labels
-      { name: 'Hanken Grotesk', provider: 'google', weights: [400, 500, 600] },
-      { name: 'Space Mono', provider: 'google', weights: [400] }
+      { name: 'Chakra Petch', provider: 'google', weights: [600] },
+      { name: 'IBM Plex Sans', provider: 'google', weights: [400, 500] },
+      { name: 'IBM Plex Mono', provider: 'google', weights: [500] }
     ]
   }
 })

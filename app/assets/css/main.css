@@ -1,273 +1,69 @@
+/* Hallmark · shape: Register (kept order, new composition) · genre: modern-minimal · theme: Blueprint (deal 2/3, seed personal-portfolio-frontend-full-0169·9a29be98·2026-12-05·r0, picked by the owner from three mocks) · redesign: full
+ * hero: Stage (/), Settled (/about, /work/*) · nav: edge-aligned wordmark, three links, motion toggle, one action · footer: a title block, the wordmark over the links · imagery: none (the product drawn as a Hairline figure) · signature: the Superbalist stack as a live isometric drawing, its layers opening under the pointer · blueprint: cyanotype
+ * axes: mid/geometric-sans/neutral · posture: drenched · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S3 R4 V4 · weakest: S, the case-study pages carry no picture, so the stats are set as dimensions and the facts as a title block instead */
+/* Hallmark · dropped the painted night scenery, the planets and the Cosmic Cliffs crop · the redesign replaces the borrowed look; the art credits go with them */
+/* Hallmark · reworded "I build fast, accessible front-ends for products people use every day." to "Fast, accessible front-ends" · hero head capped at seven words */
 @import "tailwindcss";
 @import "@nuxt/ui";
+@import "./tokens.css";
+@import "./base.css";
+@import "./blueprint.css";
 
 @theme static {
-  --font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'Space Mono', ui-monospace, 'Courier New', monospace;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Chakra Petch", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
-  /* Primary: soft coral, used for CTAs and small accents */
-  --color-sun-50: #fdf3f1;
-  --color-sun-100: #fbe4e0;
-  --color-sun-200: #f6c9c2;
-  --color-sun-300: #eea79e;
-  --color-sun-400: #dd766c;
-  --color-sun-500: #cf5f55;
-  --color-sun-600: #b84a41;
-  --color-sun-700: #9a3c35;
-  --color-sun-800: #7e3430;
-  --color-sun-900: #69302c;
-  --color-sun-950: #391614;
+  /* Primary: the white line. Nuxt UI needs all eleven shades. */
+  --color-chalk-50: oklch(98.5% 0.006 240);
+  --color-chalk-100: oklch(97% 0.012 240);
+  --color-chalk-200: oklch(93% 0.02 242);
+  --color-chalk-300: oklch(90% 0.025 242);
+  --color-chalk-400: oklch(85% 0.035 244);
+  --color-chalk-500: oklch(80% 0.045 244);
+  --color-chalk-600: oklch(70% 0.06 248);
+  --color-chalk-700: oklch(60% 0.075 252);
+  --color-chalk-800: oklch(50% 0.09 254);
+  --color-chalk-900: oklch(42% 0.1 256);
+  --color-chalk-950: oklch(35% 0.105 256);
 
-  /* Neutral: near-black night with warm cream highs */
-  --color-night-50: #fffaf1;
-  --color-night-100: #f5ead6;
-  --color-night-200: #ddd5c4;
-  --color-night-300: #b0bbae;
-  --color-night-400: #8d968b;
-  --color-night-500: #6b726a;
-  --color-night-600: #4a504b;
-  --color-night-700: #2c3234;
-  --color-night-800: #171d21;
-  --color-night-900: #0f1417;
-  --color-night-950: #070a0c;
-
-  /* Single-value tokens */
-  --color-void: #070a0c;
-  --color-panel: #0f1417;
-  --color-cream: #f5ead6;
-  --color-paper: #fffaf1;
-  --color-sage: #b0bbae;
-  --color-ink: #142030;
-  --color-coral: #dd766c;
-  --color-coral-hi: #e8877d;
-  --color-amber: #e9b16b;
-  --color-hairline: #f5ead617;
-  --color-line: #f5ead621;
-
-  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Neutral: the Prussian-blue sheet */
+  --color-prussian-50: oklch(97% 0.012 240);
+  --color-prussian-100: oklch(93% 0.02 242);
+  --color-prussian-200: oklch(86% 0.035 244);
+  --color-prussian-300: oklch(80% 0.045 244);
+  --color-prussian-400: oklch(66% 0.07 250);
+  --color-prussian-500: oklch(52% 0.09 254);
+  --color-prussian-600: oklch(42% 0.1 256);
+  --color-prussian-700: oklch(35% 0.105 256);
+  --color-prussian-800: oklch(31% 0.1 257);
+  --color-prussian-900: oklch(26.5% 0.095 258);
+  --color-prussian-950: oklch(21% 0.08 258);
 }
 
 :root {
-  --ui-radius: 0.75rem;
-  --ui-header-height: 70px;
-  --pad: clamp(20px, 4.4vw, 72px);
-  --col: 1296px;
+  --ui-radius: 0;
+  --ui-header-height: 72px;
+  --container: 1280px;
 }
 
+/* Nuxt UI colour roles, mapped onto the sheet (the site is forced dark) */
 .dark {
-  --ui-bg: var(--color-void);
-  --ui-bg-muted: var(--color-panel);
-  --ui-bg-elevated: var(--color-panel);
-  --ui-bg-accented: var(--color-night-800);
-  --ui-text: var(--color-paper);
-  --ui-text-highlighted: var(--color-cream);
-  --ui-text-muted: var(--color-sage);
-  --ui-text-dimmed: var(--color-night-400);
-  --ui-text-toned: var(--color-night-200);
-  --ui-border: var(--color-line);
-  --ui-border-muted: var(--color-hairline);
-  --ui-border-accented: color-mix(in oklab, var(--color-cream) 28%, transparent);
-  --ui-primary: var(--color-coral);
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 88px;
-}
-
-body {
-  background: var(--ui-bg);
-  color: var(--ui-text);
-  font-size: 1.0625rem;
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-::selection {
-  background: var(--color-coral);
-  color: var(--color-ink);
-}
-
-:focus-visible {
-  outline: 2px solid var(--color-cream);
-  outline-offset: 4px;
-}
-
-/* ---------- Layout ---------- */
-
-/* Shared page column: 1296px wide with fluid side padding */
-@utility shell {
-  width: 100%;
-  max-width: calc(var(--col) + 2 * var(--pad));
-  margin-inline: auto;
-  padding-inline: var(--pad);
-}
-
-/* ---------- Type ---------- */
-
-/* Mono label: 12px uppercase Space Mono in sage */
-@utility eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.5;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-sage);
-}
-
-@utility display-1 {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(2.5rem, 4.4vw, 5.25rem);
-  line-height: 1.1;
-  letter-spacing: -0.026em;
-  color: var(--color-cream);
-  text-wrap: balance;
-}
-
-@utility display-2 {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(2rem, 2.8vw, 2.75rem);
-  line-height: 1.06;
-  letter-spacing: -0.03em;
-  color: var(--color-cream);
-  text-wrap: balance;
-}
-
-@utility display-3 {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
-  line-height: 1.14;
-  letter-spacing: -0.026em;
-  color: var(--color-cream);
-  text-wrap: balance;
-}
-
-@utility title-card {
-  font-weight: 400;
-  font-size: 1.3125rem;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: var(--color-cream);
-}
-
-/* Underlined text link (cream, hairline underline that warms on hover) */
-@utility link-line {
-  color: var(--color-cream);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in oklab, var(--color-cream) 40%, transparent);
-  text-underline-offset: 5px;
-  text-decoration-thickness: 1px;
-  transition: text-decoration-color 0.18s var(--ease-out-soft), color 0.18s var(--ease-out-soft);
-
-  &:hover {
-    text-decoration-color: var(--color-coral);
-  }
-}
-
-/* ---------- Surfaces ---------- */
-
-@utility panel {
-  background: rgb(9 13 16 / 0.72);
-  border: 1px solid color-mix(in oklab, var(--color-cream) 13%, transparent);
-  border-radius: 16px;
-}
-
-/* Fade the bottom of an illustrated scene into the page background */
-@utility fade-b {
-  mask-image: linear-gradient(to bottom, #000 70%, transparent);
-}
-
-/* ---------- Motion ---------- */
-
-@utility twinkle {
-  animation: twinkle var(--dur, 4s) ease-in-out infinite;
-  animation-delay: var(--delay, 0s);
-}
-
-@keyframes twinkle {
-  0%, 100% { opacity: 0.25; }
-  50% { opacity: 1; }
-}
-
-@utility drift {
-  animation: drift 40s ease-in-out infinite alternate;
-}
-
-@keyframes drift {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50px); }
-}
-
-/* Scroll reveal (added by the v-reveal directive, only below the fold) */
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.7s var(--ease-out-soft), transform 0.9s var(--ease-out-soft);
-  transition-delay: var(--reveal-delay, 0s);
-}
-
-.reveal.is-in {
-  opacity: 1;
-  transform: none;
-}
-
-html.motion-paused *,
-html.motion-paused *::before,
-html.motion-paused *::after {
-  animation-play-state: paused !important;
-}
-
-html.motion-paused .reveal {
-  opacity: 1;
-  transform: none;
-  transition: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition-duration: 0.01ms !important;
-  }
-
-  .reveal {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media print {
-  header, footer, .no-print {
-    display: none !important;
-  }
-}
-
-/* ---------- Painted art (public/art, CC BY 4.0) ---------- */
-
-/* Pull the cool purple night grade toward the site's warm neutral black */
-@utility art-sky {
-  filter: saturate(0.55) brightness(0.72) contrast(1.05);
-}
-
-@utility art-land {
-  filter: saturate(0.45) sepia(0.3) brightness(0.78) contrast(1.08);
-}
-
-@utility art-front {
-  filter: saturate(0.35) sepia(0.2) brightness(0.45);
-}
-
-/* Cosmic Cliffs cover art: slightly warmer and darker to sit in the night palette */
-@utility art-cliffs {
-  filter: saturate(0.85) brightness(0.82) contrast(1.05);
+  --ui-bg: var(--color-paper);
+  --ui-bg-muted: var(--color-paper-2);
+  --ui-bg-elevated: var(--color-paper-2);
+  --ui-bg-accented: var(--color-paper-3);
+  --ui-bg-inverted: var(--color-ink);
+  --ui-text: var(--color-ink-2);
+  --ui-text-highlighted: var(--color-ink);
+  --ui-text-muted: var(--color-muted);
+  --ui-text-dimmed: var(--color-muted);
+  --ui-text-toned: var(--color-ink-2);
+  --ui-text-inverted: var(--color-accent-ink);
+  --ui-border: var(--color-rule-2);
+  --ui-border-muted: var(--color-rule-2);
+  --ui-border-accented: var(--color-rule);
+  --ui-border-inverted: var(--color-ink);
+  --ui-primary: var(--color-ink);
 }

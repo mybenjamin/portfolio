@@ -4,11 +4,12 @@ import { caseStudies } from '~/data/site'
 const route = useRoute()
 const index = computed(() => caseStudies.findIndex(c => c.slug === route.params.slug))
 const study = computed(() => caseStudies[index.value])
+
 if (!study.value) {
   throw createError({ statusCode: 404, statusMessage: 'Case study not found', fatal: true })
 }
+
 const next = computed(() => caseStudies[(index.value + 1) % caseStudies.length]!)
-const kinds = ['gas', 'ocean', 'rocky'] as const
 const pad = (n: number) => String(n).padStart(2, '0')
 
 useSeoMeta({
@@ -34,205 +35,180 @@ onBeforeUnmount(() => io?.disconnect())
 </script>
 
 <template>
-  <article
-    v-if="study"
-    class="relative isolate"
-  >
-    <SkyScene
-      :seed="index * 7 + 2"
-      :hue="200"
-      :height="2400"
-      :ridges="false"
-      :stars="300"
-      :sparkles="0"
-      :milky-way="false"
-      :haze="false"
-      :fade="false"
-      class="-z-10"
-    />
-
-    <header class="shell pt-32 sm:pt-40">
-      <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+  <article v-if="study">
+    <header class="bp-section bp-case-head">
+      <div class="bp-shell bp-case-grid">
         <div>
-          <p class="eyebrow">
-            Case study · {{ study.company }} · {{ study.category.split(' · ')[0] }}
+          <p class="bp-label">
+            Case study {{ pad(index + 1) }} of {{ pad(caseStudies.length) }}, {{ study.category.toLowerCase() }}
           </p>
-          <h1 class="mt-4 text-[clamp(2.4rem,3.7vw,3.5rem)] leading-[1.1] tracking-[-0.026em] text-balance text-cream">
+          <h1 class="bp-case-title">
             {{ study.title }}
           </h1>
-          <p class="mt-6 text-[clamp(1.125rem,1.4vw,1.26rem)] leading-[1.55] text-pretty">
+          <p class="bp-lead bp-case-lede">
             {{ study.lede }}
           </p>
         </div>
-        <figure>
-          <div class="relative aspect-[16/10] overflow-hidden rounded-[16px] border border-line bg-void">
-            <img
-              src="/art/cosmic-cliffs.webp"
-              width="1600"
-              height="1200"
-              alt=""
-              loading="eager"
-              decoding="async"
-              class="art-cliffs absolute inset-0 size-full object-cover"
-              :style="{ objectPosition: ['50% 80%', '10% 72%', '90% 74%'][index % 3] }"
-            >
-            <div
-              class="absolute top-[-18%] right-[-6%] w-[52%]"
-              aria-hidden="true"
-            >
-              <PlanetOrb
-                :kind="kinds[index % kinds.length]"
-                :hue="study.hue"
-                :seed="index * 5 + 3"
-                :ring="index % 2 === 0"
-                :tilt="-12"
-                class="block w-full"
-              />
-            </div>
-          </div>
-          <figcaption class="mt-3 eyebrow text-[11px]">
-            {{ study.company }} · {{ study.period }} · Backdrop: Cosmic Cliffs, NASA, ESA, CSA, STScI
-          </figcaption>
-        </figure>
-      </div>
-
-      <section
-        class="mt-20"
-        aria-labelledby="snapshot"
-      >
-        <h2
-          id="snapshot"
-          class="eyebrow"
-        >
-          Work to date
-        </h2>
-        <p class="mt-2">
-          A snapshot of my part in {{ study.company }}.
-        </p>
-        <ul class="mt-6 grid gap-8 sm:grid-cols-3 sm:gap-12">
-          <li
-            v-for="s in study.stats"
-            :key="s.label"
-            v-reveal
-          >
-            <b class="block text-[clamp(1.9rem,3.4vw,3.6rem)] leading-[1.02] font-normal tracking-[-0.03em] text-balance text-cream">{{ s.value }}</b>
-            <span class="mt-3 block max-w-xs">{{ s.label }}</span>
-          </li>
-        </ul>
-        <dl class="mt-14 grid gap-x-12 gap-y-8 border-t border-line pt-6 sm:grid-cols-2 lg:grid-cols-4">
+        <dl class="bp-block bp-case-facts">
           <div
             v-for="f in study.facts"
             :key="f.label"
           >
-            <dt class="eyebrow">
-              {{ f.label }}
-            </dt>
-            <dd class="mt-1.5 text-[15px] leading-[1.45]">
-              {{ f.value }}
-            </dd>
+            <dt>{{ f.label }}</dt>
+            <dd>{{ f.value }}</dd>
           </div>
         </dl>
-      </section>
+      </div>
     </header>
 
-    <div class="shell mt-24 grid gap-10 lg:grid-cols-[200px_minmax(0,646px)]">
-      <nav
-        aria-label="Parts"
-        class="hidden lg:block"
-      >
-        <div class="sticky top-32">
-          <p class="eyebrow">
+    <section
+      class="bp-section bp-band"
+      aria-labelledby="snapshot"
+    >
+      <div class="bp-shell">
+        <h2
+          id="snapshot"
+          class="bp-case-h2"
+        >
+          My part in {{ study.company }}
+        </h2>
+        <ul class="bp-stats">
+          <li
+            v-for="s in study.stats"
+            :key="s.label"
+          >
+            <b class="bp-stat-value">{{ s.value }}</b>
+            <div
+              class="bp-dim"
+              aria-hidden="true"
+            />
+            <span class="bp-stat-label">{{ s.label }}</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="bp-section">
+      <div class="bp-shell bp-case-body">
+        <nav
+          aria-label="Parts"
+          class="bp-parts-nav"
+        >
+          <p class="bp-label">
             Parts
           </p>
-          <ol class="mt-4 space-y-1">
+          <ol>
             <li
               v-for="(p, i) in study.parts"
               :key="p.title"
             >
               <a
                 :href="`#p${i + 1}`"
-                class="flex items-center gap-3 py-2 font-mono text-[13px] tracking-[0.06em] transition-colors hover:text-cream"
-                :class="active === i ? 'text-cream' : 'text-sage'"
+                class="bp-parts-link"
                 :aria-current="active === i ? 'true' : undefined"
-                :title="p.title"
               >
-                <span
-                  class="size-1.5 rounded-full transition-colors"
-                  :class="active === i ? 'bg-coral' : 'bg-transparent'"
-                />
-                {{ pad(i + 1) }}
-                <span class="sr-only">{{ p.title }}</span>
+                <span class="bp-num">{{ pad(i + 1) }}</span>
+                {{ p.title }}
               </a>
             </li>
           </ol>
-        </div>
-      </nav>
+        </nav>
 
-      <div>
-        <section
-          v-for="(p, i) in study.parts"
-          :id="`p${i + 1}`"
-          ref="parts"
-          :key="p.title"
-          class="not-first:mt-24"
-        >
-          <span class="eyebrow">{{ pad(i + 1) }}</span>
-          <h2
-            v-reveal
-            class="mt-2 text-[clamp(1.75rem,2.5vw,2.25rem)] leading-[1.14] tracking-[-0.026em] text-balance text-cream"
+        <div class="bp-case-parts">
+          <section
+            v-for="(p, i) in study.parts"
+            :id="`p${i + 1}`"
+            ref="parts"
+            :key="p.title"
+            class="bp-part"
           >
-            {{ p.title }}
-          </h2>
-          <div class="mt-5 space-y-5 text-[clamp(1.0625rem,1.3vw,1.1875rem)] leading-[1.65] text-pretty">
+            <span class="bp-num">{{ pad(i + 1) }}</span>
+            <h2 class="bp-case-h2">
+              {{ p.title }}
+            </h2>
             <p
               v-for="b in p.body"
               :key="b"
-              v-reveal
             >
               {{ b }}
             </p>
             <ul
               v-if="p.bullets"
-              class="space-y-3"
+              class="bp-ticks"
             >
               <li
                 v-for="b in p.bullets"
                 :key="b"
-                v-reveal
-                class="flex gap-3"
               >
-                <span class="mt-3 size-1.5 shrink-0 rounded-full bg-coral" />
                 {{ b }}
               </li>
             </ul>
-          </div>
-        </section>
+          </section>
 
-        <section class="mt-24">
-          <span class="eyebrow">Built with</span>
-          <p class="mt-3 text-[clamp(1.0625rem,1.3vw,1.1875rem)]">
-            {{ study.stack.join(' · ') }}
-          </p>
-        </section>
+          <section class="bp-part">
+            <h2 class="bp-case-h2">
+              Built with
+            </h2>
+            <p>{{ study.stack.join(', ') }}</p>
+          </section>
+        </div>
       </div>
     </div>
 
-    <div class="shell mt-28">
-      <NuxtLink
-        :to="`/work/${next.slug}`"
-        class="group block border-t border-line pt-6 pb-4"
-      >
-        <span class="eyebrow">Next case study · {{ next.company }} · {{ next.category }}</span>
-        <span class="mt-3 flex items-center justify-between gap-6">
-          <span class="text-[clamp(1.75rem,2.8vw,2.5rem)] leading-[1.1] tracking-[-0.03em] text-balance text-cream transition-colors group-hover:text-paper">{{ next.title }}</span>
-          <UIcon
-            name="i-lucide-arrow-right"
-            class="size-8 shrink-0 text-coral transition-transform duration-300 ease-out-soft group-hover:translate-x-2"
-          />
-        </span>
-      </NuxtLink>
+    <div class="bp-shell bp-next-wrap">
+      <div class="bp-row-link bp-next">
+        <p class="bp-label">
+          Next case study, {{ next.company }}
+        </p>
+        <NuxtLink
+          :to="`/work/${next.slug}`"
+          class="bp-next-title"
+        >
+          {{ next.title }}
+        </NuxtLink>
+      </div>
     </div>
 
     <ContactSection />
   </article>
 </template>
+
+<style>
+.bp-case-head { padding-top: var(--space-2xl); }
+.bp-case-grid { display: grid; gap: var(--space-xl) var(--gap-columns); align-items: end; }
+@media (min-width: 64rem) { .bp-case-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+.bp-case-title { margin-top: var(--space-md); font-size: clamp(2.25rem, 3vw + 1rem, 3.75rem); max-width: 18ch; }
+.bp-case-lede { margin-top: var(--space-lg); max-width: 52ch; }
+.bp-case-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bp-case-h2 { font-size: var(--text-2xl); max-width: 26ch; }
+
+.bp-stats { display: grid; gap: var(--space-xl) var(--gap-columns); margin: var(--space-xl) 0 0; padding: 0; list-style: none; }
+@media (min-width: 48rem) { .bp-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.bp-stats li { display: grid; gap: var(--space-sm); align-content: start; }
+.bp-stat-value { font: 600 clamp(1.75rem, 3vw, 3rem)/1.05 var(--font-display); letter-spacing: var(--tracking-display); text-transform: uppercase; color: var(--color-ink); overflow-wrap: break-word; min-width: 0; }
+.bp-stat-label { color: var(--color-ink-2); }
+
+.bp-case-body { display: grid; gap: var(--space-xl) var(--gap-columns); }
+@media (min-width: 64rem) { .bp-case-body { grid-template-columns: 240px minmax(0, 680px); } }
+.bp-parts-nav { display: none; }
+@media (min-width: 64rem) {
+  .bp-parts-nav { display: block; position: sticky; top: calc(var(--ui-header-height) + var(--space-xl)); align-self: start; }
+}
+.bp-parts-nav ol { margin: var(--space-sm) 0 0; padding: 0; list-style: none; border-left: var(--rule-hair) solid var(--color-rule-2); }
+.bp-parts-link { display: flex; gap: var(--space-sm); padding: var(--space-xs) var(--space-md); margin-left: -1px; border-left: var(--rule-hair) solid transparent;
+  color: var(--color-muted); font-size: var(--text-sm); text-decoration: none; transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.bp-parts-link:hover { color: var(--color-ink); }
+.bp-parts-link[aria-current="true"] { color: var(--color-ink); border-left-color: var(--color-ink); }
+.bp-parts-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.bp-parts-link .bp-num { color: inherit; }
+.bp-case-parts { display: grid; gap: var(--space-3xl); }
+.bp-part { display: grid; gap: var(--space-md); }
+.bp-part p { font-size: var(--text-lead); line-height: 1.6; max-width: 62ch; }
+.bp-part .bp-ticks li { font-size: var(--text-lead); line-height: 1.55; }
+
+.bp-next-wrap { padding-bottom: var(--section-gap-s); }
+.bp-next { padding: var(--space-lg); border: var(--rule-hair) solid var(--color-rule); }
+.bp-next-title { display: block; margin-top: var(--space-sm); font: 600 var(--text-2xl)/1.1 var(--font-display); text-transform: uppercase; color: var(--color-ink); text-decoration: none; max-width: 30ch; }
+.bp-next-title::after { content: ""; position: absolute; inset: 0; }
+.bp-next-title:focus-visible { outline: none; }
+</style>

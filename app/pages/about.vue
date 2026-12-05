@@ -6,228 +6,119 @@ useSeoMeta({
   ogTitle: `About · ${profile.name}`,
   description: `How ${profile.name} got here: eight years of frontend and full stack work in Cape Town.`
 })
-
-const kinds = ['gas', 'ocean', 'rocky', 'gas'] as const
-
-/* Dashed orbit trail that links each chapter's planet to the next */
-const list = ref<HTMLElement>()
-const orbs = ref<HTMLElement[]>([])
-const trail = ref('')
-const size = ref({ w: 0, h: 0 })
-
-function draw() {
-  if (!list.value) return
-  const box = list.value.getBoundingClientRect()
-  size.value = { w: box.width, h: box.height }
-  const pts = orbs.value.map((el) => {
-    const r = el.getBoundingClientRect()
-    return { x: r.left - box.left + r.width / 2, y: r.top - box.top + r.height / 2, r: r.width / 2 }
-  })
-  if (pts.length < 2) return
-  let d = `M${pts[0]!.x} ${pts[0]!.y - pts[0]!.r * 1.25}`
-  for (let i = 0; i < pts.length; i++) {
-    const p = pts[i]!
-    const n = pts[i + 1]
-    // swing around the far side of this planet, then on to the next one
-    const side = p.x < box.width / 2 ? -1 : 1
-    d += ` C${p.x + side * p.r * 1.6} ${p.y - p.r * 0.9} ${p.x + side * p.r * 1.6} ${p.y + p.r * 0.9} ${p.x} ${p.y + p.r * 1.25}`
-    if (n) d += ` C${p.x} ${p.y + p.r * 2.6} ${n.x} ${n.y - n.r * 2.6} ${n.x} ${n.y - n.r * 1.25}`
-  }
-  trail.value = d
-}
-
-let ro: ResizeObserver | undefined
-onMounted(() => {
-  ro = new ResizeObserver(draw)
-  if (list.value) ro.observe(list.value)
-  draw()
-})
-onBeforeUnmount(() => ro?.disconnect())
 </script>
 
 <template>
-  <div class="relative isolate">
-    <SkyScene
-      :seed="23"
-      :hue="200"
-      :height="2400"
-      :ridges="false"
-      :stars="320"
-      :milky-way="false"
-      :haze="false"
-      :fade="false"
-      class="-z-10"
-    />
-
-    <header class="shell pt-36 pb-20 sm:pt-44">
-      <SectionHeading
-        as="h1"
-        eyebrow="About"
-        title="How I got here"
-      />
-      <div class="mt-6 max-w-xl space-y-4 text-pretty">
-        <p>I’m {{ profile.name }}, a {{ profile.role.toLowerCase() }} in {{ profile.location }}.</p>
-        <p>I started in consulting, building Vue front-ends and admin tools for clients, and moved into product teams where I could own what I build. Each chapter below added something I still use every day.</p>
+  <div>
+    <header class="bp-section bp-about-head">
+      <div class="bp-shell bp-about-grid">
+        <h1>How I got here</h1>
+        <div class="bp-about-intro">
+          <p class="bp-lead">
+            I’m {{ profile.name }}, a {{ profile.role.toLowerCase() }} in {{ profile.location }}.
+          </p>
+          <p>I started in consulting, building Vue front-ends and admin tools for clients, and moved into product teams where I could own what I build. Each chapter below added something I still use every day.</p>
+        </div>
       </div>
     </header>
 
     <section
-      class="shell pb-24"
+      class="bp-section bp-band"
       aria-labelledby="longer"
     >
-      <h2
-        id="longer"
-        class="eyebrow"
-      >
-        The longer version
-      </h2>
-
-      <div
-        ref="list"
-        class="relative mt-10"
-      >
-        <svg
-          v-if="trail"
-          class="pointer-events-none absolute inset-0 -z-10 hidden lg:block"
-          :width="size.w"
-          :height="size.h"
-          aria-hidden="true"
+      <div class="bp-shell">
+        <h2
+          id="longer"
+          class="bp-about-h2"
         >
-          <path
-            :d="trail"
-            fill="none"
-            stroke="var(--color-cream)"
-            stroke-opacity="0.5"
-            stroke-width="1.2"
-            stroke-dasharray="2 6"
-            stroke-linecap="round"
-          />
-        </svg>
-
-        <ol class="space-y-24 lg:space-y-16">
+          The longer version
+        </h2>
+        <ol class="bp-chapters">
           <li
-            v-for="(c, i) in chapters"
+            v-for="c in chapters"
             :key="c.company"
-            class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16"
+            class="bp-chapter"
           >
-            <div
-              class="flex justify-center"
-              :class="i % 2 ? 'lg:order-2' : ''"
-            >
-              <div
-                ref="orbs"
-                v-reveal
-                class="w-[min(64vw,340px)]"
-              >
-                <PlanetOrb
-                  :kind="kinds[i % kinds.length]"
-                  :hue="c.hue"
-                  :seed="i * 5 + 2"
-                  :ring="i === 0"
-                  :tilt="-16"
-                  class="block w-full"
-                />
-              </div>
+            <div class="bp-chapter-meta">
+              <span class="bp-num bp-chapter-label">{{ c.label }}</span>
+              <span class="bp-num bp-chapter-years">{{ c.period }}</span>
             </div>
-            <div
-              class="max-w-[520px]"
-              :class="i % 2 ? 'lg:order-1' : ''"
-            >
-              <p
-                v-reveal
-                class="eyebrow"
-              >
-                <span class="text-coral">{{ c.label }}</span> · {{ c.company }} · {{ c.period }}
+            <div class="bp-chapter-main">
+              <p class="bp-label">
+                {{ c.company }}, {{ c.role.toLowerCase() }}
               </p>
-              <h3
-                v-reveal
-                class="mt-3 text-[clamp(1.75rem,2.5vw,2.25rem)] leading-[1.14] font-medium tracking-[-0.02em] text-balance text-cream"
-              >
-                {{ c.title }}
-              </h3>
-              <div class="mt-4 space-y-4 text-lg text-pretty text-paper/90">
-                <p
-                  v-for="b in c.body"
-                  :key="b"
-                  v-reveal="0.05"
-                >
-                  {{ b }}
-                </p>
-              </div>
+              <h3>{{ c.title }}</h3>
               <p
-                v-reveal="0.1"
-                class="mt-6 font-mono text-[11px] tracking-[0.06em] text-coral uppercase"
+                v-for="b in c.body"
+                :key="b"
               >
-                <span class="text-cream">+</span> · Picked up: {{ c.pickedUp }}
+                {{ b }}
               </p>
             </div>
+            <dl class="bp-block bp-chapter-picked">
+              <div>
+                <dt>Picked up</dt>
+                <dd>{{ c.pickedUp }}</dd>
+              </div>
+            </dl>
           </li>
         </ol>
       </div>
     </section>
 
     <section
-      class="shell pb-32"
-      aria-label="What I’m looking for"
+      class="bp-section"
+      aria-labelledby="next-title"
     >
-      <div class="grid gap-12 border-t border-line pt-14 md:grid-cols-3">
-        <div v-reveal>
-          <h2 class="eyebrow">
-            What I’m looking for
-          </h2>
-          <ul class="mt-5 space-y-4">
-            <li
-              v-for="l in lookingFor"
-              :key="l"
-              class="flex gap-3 text-pretty"
-            >
-              <span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-coral" />
-              {{ l }}
-            </li>
-          </ul>
-        </div>
-        <div v-reveal="0.05">
-          <h2 class="eyebrow">
-            Day to day
-          </h2>
-          <p class="mt-5 text-pretty">
-            {{ skills[0]!.items.slice(0, 4).join(', ') }} and {{ skills[1]!.items[0] }}, plus {{ skills[2]!.items.slice(0, 2).join(' and ') }} when a feature needs it.
-          </p>
-          <h2 class="mt-10 eyebrow">
-            Certification
-          </h2>
-          <ul class="mt-5 space-y-2">
-            <li
+      <div class="bp-shell">
+        <h2
+          id="next-title"
+          class="bp-about-h2"
+        >
+          What I’m looking for
+        </h2>
+        <div class="bp-block bp-about-block">
+          <div>
+            <span class="bp-cell-label">Next role</span>
+            <ul class="bp-ticks bp-about-list">
+              <li
+                v-for="l in lookingFor"
+                :key="l"
+              >
+                {{ l }}
+              </li>
+            </ul>
+          </div>
+          <div>
+            <span class="bp-cell-label">Day to day</span>
+            <p class="bp-footer-value">
+              {{ skills[0]!.items.slice(0, 4).join(', ') }} and {{ skills[1]!.items[0] }}, plus {{ skills[2]!.items.slice(0, 2).join(' and ') }} when a feature needs it.
+            </p>
+            <span class="bp-cell-label bp-about-gap">Certification</span>
+            <p
               v-for="c in certifications"
               :key="c"
+              class="bp-footer-value"
             >
               {{ c }}
-            </li>
-          </ul>
-        </div>
-        <div
-          v-reveal="0.1"
-          class="flex flex-col items-start gap-3"
-        >
-          <h2 class="eyebrow">
-            Next steps
-          </h2>
-          <UButton
-            :to="profile.resume"
-            external
-            target="_blank"
-            label="Download résumé (PDF)"
-            size="xl"
-            class="mt-2 h-12 px-6"
-          />
-          <UButton
-            to="/#work"
-            label="See my work"
-            color="neutral"
-            variant="outline"
-            size="xl"
-            class="h-12 px-6"
-          />
+            </p>
+          </div>
+          <div class="bp-about-actions">
+            <span class="bp-cell-label">Next steps</span>
+            <div class="bp-actions">
+              <a
+                :href="profile.resume"
+                target="_blank"
+                class="bp-btn bp-btn--primary"
+              >Download résumé, PDF</a>
+              <NuxtLink
+                to="/#work"
+                class="bp-btn"
+              >
+                See my work
+              </NuxtLink>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -235,3 +126,30 @@ onBeforeUnmount(() => ro?.disconnect())
     <ContactSection />
   </div>
 </template>
+
+<style>
+.bp-about-head { padding-top: var(--space-2xl); }
+.bp-about-grid { display: grid; gap: var(--space-xl) var(--gap-columns); align-items: end; }
+@media (min-width: 64rem) { .bp-about-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); } }
+.bp-about-grid h1 { font-size: clamp(2.75rem, 4.6vw + 0.5rem, 5rem); }
+.bp-about-intro { display: grid; gap: var(--space-md); }
+.bp-about-h2 { font-size: var(--text-section); margin-bottom: var(--space-xl); }
+
+.bp-chapters { margin: 0; padding: 0; list-style: none; border-top: var(--rule-heavy) solid var(--color-rule); }
+.bp-chapter { display: grid; gap: var(--space-md) var(--gap-columns); padding: var(--space-xl) 0; }
+.bp-chapter + .bp-chapter { border-top: var(--rule-hair) solid var(--color-rule-2); }
+@media (min-width: 64rem) { .bp-chapter { grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr); } }
+.bp-chapter-meta { display: flex; gap: var(--space-md); align-items: baseline; }
+@media (min-width: 64rem) { .bp-chapter-meta { flex-direction: column; gap: var(--space-xs); } }
+.bp-chapter-label { font-size: var(--text-2xl); }
+.bp-chapter-years { font-size: var(--text-sm); color: var(--color-ink-2); }
+.bp-chapter-main { display: grid; gap: var(--space-sm); }
+.bp-chapter-main h3 { font-size: var(--text-xl); }
+.bp-chapter-picked { align-self: start; grid-template-columns: minmax(0, 1fr); }
+
+.bp-about-block { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 64rem) { .bp-about-block { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr); } }
+.bp-about-list { margin-top: var(--space-sm); color: var(--color-ink); }
+.bp-about-gap { margin-top: var(--space-lg); }
+.bp-about-actions .bp-actions { margin-top: var(--space-sm); flex-direction: column; align-items: flex-start; }
+</style>
