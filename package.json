@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "typecheck": "nuxt typecheck",
     "generate": "nuxt generate",
-    "narration": "node --env-file-if-exists=.env scripts/narration.ts"
+    "narration": "node --env-file-if-exists=.env scripts/narration.ts",
+    "og": "\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=8000 --screenshot=public/og.png \"file://$PWD/scripts/og/og.html\""
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.161",
