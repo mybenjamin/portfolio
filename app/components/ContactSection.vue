@@ -81,10 +81,10 @@ async function copyEmail() {
 <style>
 .bp-contact { display: grid; gap: var(--space-xl) var(--gap-columns); }
 @media (min-width: 64rem) { .bp-contact { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; } }
-.bp-contact h2 { font-size: var(--text-section); text-wrap: balance; }
+.bp-contact h2 { font-size: var(--text-section); max-width: 14ch; }
 .bp-contact-lead { margin-top: var(--space-md); }
-.bp-contact-block { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bp-contact-block { grid-template-columns: repeat(2, minmax(0, 1fr)); box-shadow: 6px 6px 0 var(--color-face-edge); }
 .bp-contact-email { grid-column: 1 / -1; }
-.bp-contact-address { display: inline-block; margin-top: var(--space-xs); font: 500 clamp(1.125rem, 2.2vw, 1.75rem)/1.25 var(--font-body); overflow-wrap: anywhere; }
+.bp-contact-address { display: inline-block; margin-top: var(--space-xs); font: 600 clamp(1.125rem, 2.2vw, 1.75rem)/1.25 var(--font-display); overflow-wrap: anywhere; }
 .bp-contact-actions { margin-top: var(--space-lg); }
 </style>

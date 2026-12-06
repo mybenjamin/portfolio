@@ -11,16 +11,19 @@ const startYear = (period: string) => Number.parseInt(period, 10)
 const first = startYear(timeline[0]!.period)
 const now = new Date().getFullYear()
 const span = Math.max(now - first, 1)
-const ticks = timeline.map(c => ({ year: startYear(c.period), at: ((startYear(c.period) - first) / span) * 100 }))
 
-/* the hero drawing's read-out, in words */
-const layers: Record<string, string> = {
-  rest: 'All three',
-  ui: 'UI, Nuxt',
-  bff: 'BFF, NestJS',
-  apis: 'Internal APIs'
-}
-const layer = ref('rest')
+/* the hero stack: the layers I build, bottom up, named from the toolkit */
+const group = (name: string) => skills.find(g => g.group === name)?.items ?? []
+const pick = (name: string, items: string[]) => group(name).filter(i => items.includes(i))
+const layers = [
+  { title: 'Data', detail: [...pick('Backend', ['Microsoft SQL Server']), ...pick('Languages', ['T-SQL'])].join(', ') },
+  { title: 'Services', detail: pick('Backend', ['Node.js', 'NestJS', 'ASP.NET MVC']).join(', ') },
+  { title: 'Interface', detail: pick('Frontend', ['Vue.js', 'Nuxt', 'Angular', 'React']).join(', ') },
+  { title: 'Delivery', detail: pick('Tools & platforms', ['Docker', 'Azure', 'Google Cloud']).join(', ') }
+]
+
+/* the experience stack: one floor per job, the first at the bottom */
+const floors = timeline.map(c => ({ title: c.company, detail: c.period, brand: c.brand }))
 </script>
 
 <template>
@@ -28,18 +31,18 @@ const layer = ref('rest')
     <!-- Hero -->
     <section
       id="hero"
-      class="bp-hero"
+      class="as-hero"
       aria-labelledby="hero-title"
     >
-      <div class="bp-shell bp-hero-grid">
-        <div class="bp-hero-copy">
+      <div class="bp-shell as-hero-grid">
+        <div class="as-hero-copy">
           <h1 id="hero-title">
             Fast, accessible front-ends
           </h1>
-          <p class="bp-lead bp-hero-lead">
+          <p class="bp-lead as-hero-lead">
             Software engineer in Cape Town. {{ profile.availability }}.
           </p>
-          <div class="bp-actions bp-hero-actions">
+          <div class="bp-actions as-hero-actions">
             <a
               :href="`mailto:${profile.email}`"
               class="bp-btn bp-btn--primary"
@@ -52,68 +55,44 @@ const layer = ref('rest')
             </NuxtLink>
           </div>
         </div>
-
-        <figure class="bp-fig bp-hero-fig">
-          <div class="bp-grid bp-hero-stage">
-            <HairlineStage
-              name="stack"
-              label="An isometric drawing of the Superbalist storefront in three layers: internal APIs, the NestJS BFF and the Nuxt UI. Point at a layer to open the stack there."
-              @read="layer = $event"
-            />
-          </div>
-          <dl class="bp-block bp-hero-block">
-            <div>
-              <dt>Drawing</dt>
-              <dd>Superbalist storefront</dd>
-            </div>
-            <div>
-              <dt>Layer</dt>
-              <dd aria-live="polite">
-                {{ layers[layer] ?? layer }}
-              </dd>
-            </div>
-            <div>
-              <dt>Scale</dt>
-              <dd class="bp-num">
-                {{ caseStudies[0]!.stats[0]!.value }} users
-              </dd>
-            </div>
-          </dl>
-          <figcaption class="bp-sr">
-            Point at a layer to open the stack there.
-          </figcaption>
-        </figure>
+        <IsoStack
+          class="as-hero-stack"
+          mode="open"
+          :layers="layers"
+          :label="`An isometric stack of the four layers I build, bottom up: ${layers.map(l => `${l.title}, ${l.detail}`).join('; ')}.`"
+        />
       </div>
     </section>
 
-    <!-- The span of the career, measured -->
+    <!-- The span, as a dimension -->
     <section
-      class="bp-section bp-band"
+      class="bp-section bp-band as-span"
       aria-labelledby="span-title"
     >
-      <div class="bp-shell">
+      <div class="bp-shell as-span-grid">
         <h2
           id="span-title"
-          class="bp-span-figure"
+          class="as-span-figure"
         >
           {{ span }} years
         </h2>
-        <div
-          v-reveal
-          class="bp-dim bp-span-dim"
-          aria-hidden="true"
-        />
-        <div class="bp-dim-ends">
-          <span class="bp-num">{{ first }}</span>
-          <span class="bp-num">{{ now }}</span>
+        <div>
+          <div
+            class="as-dim"
+            aria-hidden="true"
+          >
+            <span class="bp-num">{{ first }}</span>
+            <span class="as-dim-line" />
+            <span class="bp-num">{{ now }}</span>
+          </div>
+          <p class="bp-lead as-span-lead">
+            {{ profile.intro }}
+          </p>
         </div>
-        <p class="bp-lead bp-span-lead">
-          {{ profile.intro }}
-        </p>
       </div>
     </section>
 
-    <!-- Work -->
+    <!-- Work: three modules -->
     <section
       id="work"
       class="bp-section"
@@ -126,69 +105,61 @@ const layer = ref('rest')
           </h2>
           <p>Three case studies, newest first: what each team needed, and the part I built.</p>
         </div>
-        <table class="bp-register bp-work">
-          <thead>
-            <tr>
-              <th scope="col">
-                No.
-              </th>
-              <th scope="col">
-                Project
-              </th>
-              <th scope="col">
-                Field
-              </th>
-              <th scope="col">
-                Years
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr
-              v-for="(c, i) in caseStudies"
-              :key="c.slug"
-              :class="`bp-row-link brand-${c.brand}`"
+        <ol
+          v-depth
+          class="as-modules"
+        >
+          <li
+            v-for="(c, i) in caseStudies"
+            :key="c.slug"
+            v-tilt="12"
+            class="bp-row-link as-module as-drift"
+            :style="{ '--d': -20 - i * 24 }"
+          >
+            <div
+              class="as-cube"
+              aria-hidden="true"
             >
-              <td class="bp-num">
-                {{ pad(i + 1) }}
-              </td>
-              <td>
-                <h3 class="bp-work-company">
-                  <NuxtLink :to="`/work/${c.slug}`">
-                    <span
-                      :class="`brand-${c.brand} bp-swatch`"
-                      aria-hidden="true"
-                    />{{ c.company }}
-                  </NuxtLink>
-                </h3>
-                <p class="bp-work-title">
-                  {{ c.title }}
-                </p>
-              </td>
-              <td class="bp-work-field">
-                {{ c.category }}
-              </td>
-              <td class="bp-work-years">
-                {{ c.period }}
-              </td>
-            </tr>
-          </tbody>
-        </table>
+              <div class="as-cube-rig">
+                <div :class="`as-slab as-cube-slab as-branded brand-${c.brand}`">
+                  <div class="as-face as-top" />
+                  <div class="as-face as-front" />
+                  <div class="as-face as-side" />
+                </div>
+              </div>
+            </div>
+            <p class="bp-label as-module-meta">
+              <span class="bp-num">{{ pad(i + 1) }}</span>
+              <span>{{ c.period }}</span>
+            </p>
+            <h3 class="as-module-company">
+              <NuxtLink :to="`/work/${c.slug}`">
+                {{ c.company }}
+              </NuxtLink>
+            </h3>
+            <p class="as-module-title">
+              {{ c.title }}
+            </p>
+            <p class="bp-label">
+              {{ c.category }}
+            </p>
+          </li>
+        </ol>
       </div>
     </section>
 
     <!-- What I do -->
     <section
       id="about"
-      class="bp-section"
+      class="bp-section bp-band"
       aria-labelledby="what-title"
     >
       <div class="bp-shell">
-        <div class="bp-head bp-head--top">
+        <div class="bp-head">
           <h2 id="what-title">
             What I do
           </h2>
-          <div class="bp-what-copy">
+          <div class="as-what-copy">
             <p
               v-for="p in whatIDo.paragraphs"
               :key="p"
@@ -197,7 +168,7 @@ const layer = ref('rest')
             </p>
           </div>
         </div>
-        <ul class="bp-elevation">
+        <ul class="as-pillars">
           <li
             v-for="p in whatIDo.pillars"
             :key="p.title"
@@ -209,10 +180,10 @@ const layer = ref('rest')
       </div>
     </section>
 
-    <!-- Experience -->
+    <!-- Experience: the floors drop into place -->
     <section
       id="experience"
-      class="bp-section bp-band"
+      class="bp-section as-petrol"
       aria-labelledby="exp-title"
     >
       <div class="bp-shell">
@@ -229,37 +200,29 @@ const layer = ref('rest')
           </p>
         </div>
 
-        <div
-          class="bp-run"
-          aria-hidden="true"
-        >
-          <div class="bp-dim" />
-          <span
-            v-for="t in ticks"
-            :key="t.year"
-            class="bp-run-tick"
-            :style="{ left: `${t.at}%` }"
-          >
-            <span class="bp-num">{{ t.year }}</span>
-          </span>
+        <div class="as-exp-grid">
+          <IsoStack
+            mode="assemble"
+            :layers="floors"
+            :label="`Four floors stacked bottom up, one per job: ${floors.map(f => `${f.title}, ${f.detail}`).join('; ')}.`"
+          />
+          <ol class="as-stages">
+            <li
+              v-for="c in [...timeline].reverse()"
+              :key="c.company"
+              :class="`brand-${c.brand}`"
+            >
+              <span class="bp-num as-stage-years">{{ c.period }}</span>
+              <h3>{{ c.company }}</h3>
+              <p class="as-stage-title">
+                {{ c.title }}
+              </p>
+              <p class="bp-label">
+                Picked up: {{ c.pickedUp }}
+              </p>
+            </li>
+          </ol>
         </div>
-
-        <ol class="bp-stages">
-          <li
-            v-for="c in timeline"
-            :key="c.company"
-            :class="`bp-brand-card brand-${c.brand}`"
-          >
-            <span class="bp-num bp-stage-years">{{ c.period }}</span>
-            <h3>{{ c.company }}</h3>
-            <p class="bp-stage-title">
-              {{ c.title }}
-            </p>
-            <p class="bp-label">
-              Picked up: {{ c.pickedUp }}
-            </p>
-          </li>
-        </ol>
       </div>
     </section>
 
@@ -276,7 +239,7 @@ const layer = ref('rest')
           </h2>
           <p>What I reach for day to day, and what I’ve shipped with before.</p>
         </div>
-        <table class="bp-register bp-tools">
+        <table class="bp-register as-tools">
           <thead>
             <tr>
               <th scope="col">
@@ -294,7 +257,7 @@ const layer = ref('rest')
             >
               <th
                 scope="row"
-                class="bp-tools-group"
+                class="as-tools-group"
               >
                 {{ g.group }}
               </th>
@@ -303,7 +266,7 @@ const layer = ref('rest')
             <tr>
               <th
                 scope="row"
-                class="bp-tools-group"
+                class="as-tools-group"
               >
                 Certification
               </th>
@@ -319,68 +282,66 @@ const layer = ref('rest')
 </template>
 
 <style>
-/* hero: copy on the left, the drawing on the right; one screen at 1280 x 800 */
-.bp-hero { padding: var(--space-2xl) 0 var(--section-gap-s); }
-.bp-hero-grid { display: grid; gap: var(--space-xl) var(--gap-columns); align-items: center; }
+/* hero */
+.as-hero { padding: var(--space-2xl) 0 var(--section-gap-s); }
+.as-hero-grid { display: grid; gap: var(--space-xl) var(--gap-columns); align-items: center; }
 @media (min-width: 60rem) {
-  .bp-hero-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
-  .bp-hero { min-height: calc(100svh - var(--ui-header-height)); display: grid; align-items: center; padding-block: var(--space-xl); }
+  .as-hero-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .as-hero { min-height: calc(100svh - var(--ui-header-height)); display: grid; align-items: center; padding-block: var(--space-xl); }
 }
-.bp-hero h1 { text-wrap: balance; font-size: clamp(2.75rem, 4.6vw + 0.5rem, 5rem); max-width: 11ch; border-top: var(--rule-hair) solid var(--color-rule); padding-top: var(--space-lg); }
-.bp-hero-lead { margin-top: var(--space-lg); }
-.bp-hero-actions { margin-top: var(--space-xl); }
-.bp-hero-fig { margin: 0; padding: var(--sheet-inset); }
-.bp-hero-stage { max-width: 520px; margin-inline: auto; }
-.bp-hero-block { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--space-md); }
-@media (max-width: 30rem) { .bp-hero-block { grid-template-columns: minmax(0, 1fr); } }
+.as-hero h1 { font-size: var(--text-display); max-width: 12ch; }
+.as-hero-lead { margin-top: var(--space-lg); }
+.as-hero-actions { margin-top: var(--space-xl); }
 
-/* the span */
-.bp-span-figure { font-size: clamp(4rem, 12vw, 10rem); line-height: 0.9; max-width: none; font-variant-numeric: tabular-nums; }
-.bp-span-dim { margin-top: var(--space-xl); }
-.bp-span-lead { margin-top: var(--space-xl); max-width: 52ch; }
+/* the span, set as a dimension */
+.as-span-grid { display: grid; gap: var(--space-xl) var(--gap-columns); align-items: end; }
+@media (min-width: 60rem) { .as-span-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+.as-span-figure { font-size: clamp(4rem, 9vw, 8rem); line-height: 0.9; max-width: none; font-variant-numeric: tabular-nums; }
+.as-dim { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-sm); }
+.as-dim-line { position: relative; height: var(--rule-hair); background: var(--color-ink); }
+.as-dim-line::before, .as-dim-line::after { content: ""; position: absolute; top: calc(var(--tick) / -2); width: var(--rule-hair); height: var(--tick); background: var(--color-ink); transform: rotate(45deg); }
+.as-dim-line::before { left: 0; }
+.as-dim-line::after { right: 0; }
+.as-span-lead { margin-top: var(--space-lg); max-width: 52ch; }
 
-/* work register */
-.bp-work-company { font-size: var(--text-title); }
-.bp-work-company a { color: inherit; text-decoration: none; }
-.bp-work-title { margin-top: var(--space-2xs); color: var(--color-ink-2); max-width: 44ch; }
-.bp-work-field, .bp-work-years { color: var(--color-ink-2); font-size: var(--text-sm); }
-.bp-work td:first-child { width: 4.5rem; }
-@media (max-width: 48rem) {
-  .bp-work thead { display: none; }
-  .bp-work tr { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); border-top: var(--rule-hair) solid var(--color-rule-2); }
-  .bp-work td { border: 0 !important; padding-block: var(--space-xs); }
-  .bp-work td:first-child { grid-row: span 3; width: auto; padding-top: var(--space-md); }
-  .bp-work td:nth-child(2) { padding-top: var(--space-md); }
-  .bp-work td:last-child { padding-bottom: var(--space-md); }
-}
-
-/* what I do: three elevations parted by heavy lines */
-.bp-what-copy { display: grid; gap: var(--space-md); }
-.bp-elevation { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-top: var(--rule-heavy) solid var(--color-rule); }
-.bp-elevation li { padding: var(--space-lg) 0; display: grid; gap: var(--space-xs); align-content: start; }
-.bp-elevation li + li { border-top: var(--rule-hair) solid var(--color-rule-2); }
-@media (min-width: 48rem) {
-  .bp-elevation { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .bp-elevation li { padding: var(--space-lg) var(--space-lg) 0; }
-  .bp-elevation li:first-child { padding-left: 0; }
-  .bp-elevation li + li { border-top: 0; border-left: var(--rule-heavy) solid var(--color-rule); }
+/* work: modules, each with its own block in the company's colour */
+.as-modules { display: grid; gap: var(--gap-columns); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 52rem) { .as-modules { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.as-module { display: grid; gap: var(--space-xs); align-content: start; padding: var(--space-lg); background: var(--color-paper); border: var(--rule-hair) solid var(--color-rule); box-shadow: 6px 6px 0 var(--color-face-edge);
+  color: var(--color-ink-2); transition: box-shadow var(--dur-short) var(--ease-out), translate var(--dur-short) var(--ease-out); }
+.as-module:hover, .as-module:focus-within { translate: -3px -3px; box-shadow: 9px 9px 0 var(--color-face-edge); }
+.as-cube { position: relative; height: 190px; margin-bottom: var(--space-sm); }
+.as-cube-rig { position: absolute; left: 50%; top: 60px; transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(-45deg); }
+.as-cube-slab { --w: 84px; --t: 84px; left: -42px; top: -42px; width: var(--w); height: var(--w); }
+.as-module-meta { display: flex; justify-content: space-between; }
+.as-module-company { font-size: var(--text-2xl); }
+.as-module-company a { color: inherit; text-decoration: none; }
+.as-module-title { color: var(--color-ink); }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.motion-paused) .as-cube-rig { transform: rotateX(calc(58deg + var(--rx, 0deg))) rotateZ(calc(-45deg + var(--ry, 0deg) * 3)); transition: transform var(--dur-long) var(--ease-out); }
+  html:not(.motion-paused) .as-cube-slab { transform: translateZ(calc(max(var(--p, 0) * -1, 0) * 80px)); }
 }
 
-/* experience: one measured run, then the stages */
-.bp-run { position: relative; margin-top: var(--space-2xl); padding-top: var(--space-xl); }
-.bp-run-tick { position: absolute; top: 0; transform: translateX(-50%); }
-.bp-run-tick::after { content: ""; position: absolute; left: 50%; top: calc(var(--space-xl) - var(--space-sm)); width: var(--rule-hair); height: var(--space-lg); background: var(--color-rule); }
-.bp-run-tick:first-of-type { transform: none; }
-.bp-run-tick:first-of-type::after { left: 0; }
-.bp-stages { display: grid; gap: var(--space-xl) var(--gap-columns); margin: var(--space-xl) 0 0; padding: 0; list-style: none; }
-@media (min-width: 48rem) { .bp-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 64rem) { .bp-stages { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.bp-stages li { display: grid; gap: var(--space-xs); align-content: start; }
-.bp-stage-years { font-size: var(--text-sm); }
-.bp-stage-title { color: var(--color-ink-2); }
-@media (max-width: 40rem) { .bp-run { display: none; } }
+/* what I do */
+.as-what-copy { display: grid; gap: var(--space-md); }
+.as-pillars { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border: var(--rule-hair) solid var(--color-rule); background: var(--color-paper); }
+@media (min-width: 48rem) { .as-pillars { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.as-pillars li { display: grid; gap: var(--space-xs); align-content: start; padding: var(--space-lg); }
+.as-pillars li + li { border-top: var(--rule-hair) solid var(--color-rule); }
+@media (min-width: 48rem) { .as-pillars li + li { border-top: 0; border-left: var(--rule-hair) solid var(--color-rule); } }
+.as-pillars h3 { font-size: var(--text-lg); }
+
+/* experience */
+.as-exp-grid { display: grid; gap: var(--space-2xl) var(--gap-columns); align-items: center; }
+@media (min-width: 64rem) { .as-exp-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); } }
+.as-stages { display: grid; gap: var(--space-lg); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 40rem) { .as-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.as-stages li { display: grid; gap: var(--space-2xs); align-content: start; padding-top: var(--space-sm); border-top: 3px solid var(--color-brand-line); }
+.as-stages h3 { font-size: var(--text-lg); color: var(--color-petrol-ink); }
+.as-stage-years { font-size: var(--text-sm); color: var(--color-petrol-muted); }
+.as-stage-title { color: var(--color-petrol-ink); }
+.as-stages .bp-label { color: var(--color-petrol-muted); }
 
 /* toolkit */
-.bp-tools th.bp-tools-group { width: 28%; padding: var(--space-md); font-size: var(--text-md); font-weight: 500; color: var(--color-ink); border-bottom: 0; border-top: var(--rule-hair) solid var(--color-rule-2); vertical-align: top; }
-.bp-tools td { color: var(--color-ink-2); }
+.as-tools th.as-tools-group { width: 28%; font: 600 var(--text-md)/1.3 var(--font-display); color: var(--color-ink); border-bottom: 0; border-top: var(--rule-hair) solid var(--color-rule-2); vertical-align: top; padding: var(--space-md); }
 </style>

@@ -84,8 +84,8 @@ const explore = [
 </template>
 
 <style>
-.bp-footer { padding: var(--section-gap-s) 0 var(--space-xl); border-top: var(--rule-heavy) solid var(--color-rule); background: var(--color-paper-3); }
-.bp-footer-mark { font: 600 clamp(2.5rem, 7vw, 6rem)/0.95 var(--font-display); letter-spacing: var(--tracking-display); text-transform: uppercase; color: var(--color-ink); overflow-wrap: break-word; min-width: 0; }
+.bp-footer { padding: var(--section-gap-s) 0 var(--space-xl); border-top: var(--rule-heavy) solid var(--color-ink); background: var(--color-paper-2); }
+.bp-footer-mark { font: 700 clamp(2.25rem, 6vw, 5.5rem)/0.95 var(--font-display); letter-spacing: -0.035em; color: var(--color-ink); overflow-wrap: break-word; min-width: 0; }
 .bp-footer-block { margin-top: var(--space-xl); grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 40rem) { .bp-footer-block { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 64rem) { .bp-footer-block { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

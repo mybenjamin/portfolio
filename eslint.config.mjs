@@ -7,7 +7,7 @@ export default withNuxt(
   {
     // bp-* are the Blueprint component classes in app/assets/css/blueprint.css
     rules: {
-      'better-tailwindcss/no-unknown-classes': ['error', { ignore: ['^bp-'] }]
+      'better-tailwindcss/no-unknown-classes': ['error', { ignore: ['^bp-', '^as-'] }]
     }
   }
 )

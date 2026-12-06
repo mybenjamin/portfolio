@@ -1,22 +1,22 @@
-/* Hallmark · shape: Register (kept order, new composition) · genre: modern-minimal · theme: Blueprint (deal 2/3, seed personal-portfolio-frontend-full-0169·9a29be98·2026-12-05·r0, picked by the owner from three mocks) · redesign: full
- * hero: Stage (/), Settled (/about, /work/*) · nav: edge-aligned wordmark, three links, motion toggle, one action · footer: a title block, the wordmark over the links · imagery: none (the product drawn as a Hairline figure) · signature: the Superbalist stack as a live isometric drawing, its layers opening under the pointer · blueprint: cyanotype
- * axes: mid/geometric-sans/neutral · posture: drenched · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S3 R4 V4 · weakest: S, the case-study pages carry no picture, so the stats are set as dimensions and the facts as a title block instead */
-/* Hallmark · dropped the painted night scenery, the planets and the Cosmic Cliffs crop · the redesign replaces the borrowed look; the art credits go with them */
-/* Hallmark · reworded "I build fast, accessible front-ends for products people use every day." to "Fast, accessible front-ends" · hero head capped at seven words */
+/* Hallmark · theme: custom · idea: "the career drawn as an isometric system: layers that assemble as you scroll down a drafting sheet" · vibe: "drafting sheet, teal isometric systems, consultancy calm" · redesign: full (design/systems)
+ * paper #eef3f2 · ink #0b2a30 · accent #0f7c78 (IOCO teal, darkened to 4.9:1 on the sheet) with #6ab2b0 faces · faces: Encode Sans Expanded display, IBM Plex Sans body · posture: light · axes: light/display-heavy/chromatic-teal
+ * hero: Stage (/), headline left, an isometric stack of the four layers I build (data, services, interface, delivery) on the right, opening as the page scrolls · nav: wordmark left, links right · footer: a title block
+ * signature: the CSS 3D isometric stack, and the four employers stacked as floors that drop into place as the experience section scrolls in · motion: scroll-linked lift (v-depth), pointer tilt (v-tilt), a blueprint grid in two layers drifting at different rates; all still under motion-paused or reduced motion */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, a drafting sheet is close to the old Blueprint, so it goes light and teal and draws in volume, not lines */
+/* Hallmark · waive 48 on brands.css: the per-company theme blocks the brief keeps, declared theme blocks by design */
+/* Hallmark · dropped the Hairline stack figure (HairlineStage.vue) · the isometric stack replaces it */
 @import "tailwindcss";
 @import "@nuxt/ui";
 @import "./tokens.css";
 @import "./base.css";
-@import "./blueprint.css";
+@import "./assembly.css";
 @import "./brands.css";
 
 @theme static {
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Chakra Petch", ui-sans-serif, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-display: "Encode Sans Expanded", ui-sans-serif, sans-serif;
 
-  /* Primary: the white line. Nuxt UI needs all eleven shades. */
+  /* Nuxt UI needs all eleven shades; the site only uses its own tokens. */
   --color-chalk-50: oklch(98.5% 0.006 240);
   --color-chalk-100: oklch(97% 0.012 240);
   --color-chalk-200: oklch(93% 0.02 242);

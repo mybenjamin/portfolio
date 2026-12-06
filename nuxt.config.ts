@@ -16,7 +16,7 @@ export default defineNuxtConfig({
     baseURL: '/',
     head: {
       htmlAttrs: { lang: 'en' },
-      meta: [{ name: 'theme-color', content: '#1c3d70' }]
+      meta: [{ name: 'theme-color', content: '#eef3f2' }]
     }
   },
 
@@ -57,9 +57,8 @@ export default defineNuxtConfig({
 
   fonts: {
     families: [
-      { name: 'Chakra Petch', provider: 'google', weights: [600] },
-      { name: 'IBM Plex Sans', provider: 'google', weights: [400, 500] },
-      { name: 'IBM Plex Mono', provider: 'google', weights: [500] }
+      { name: 'Encode Sans Expanded', provider: 'google', weights: [600, 700] },
+      { name: 'IBM Plex Sans', provider: 'google', weights: [400, 500] }
     ]
   }
 })

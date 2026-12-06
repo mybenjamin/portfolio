@@ -69,6 +69,7 @@ onBeforeUnmount(() => io?.disconnect())
     </header>
 
     <section
+      v-depth
       class="bp-section bp-brand-band"
       aria-labelledby="snapshot"
     >
@@ -81,9 +82,24 @@ onBeforeUnmount(() => io?.disconnect())
         </h2>
         <ul class="bp-stats">
           <li
-            v-for="s in study.stats"
+            v-for="(s, i) in study.stats"
             :key="s.label"
+            v-tilt="10"
+            class="as-stat"
+            :style="{ '--i': i }"
           >
+            <div
+              class="as-stat-block"
+              aria-hidden="true"
+            >
+              <div class="as-stat-rig">
+                <div class="as-slab as-stat-slab">
+                  <div class="as-face as-top" />
+                  <div class="as-face as-front" />
+                  <div class="as-face as-side" />
+                </div>
+              </div>
+            </div>
             <b class="bp-stat-value">{{ s.value }}</b>
             <span class="bp-stat-label">{{ s.label }}</span>
           </li>
@@ -180,18 +196,28 @@ onBeforeUnmount(() => io?.disconnect())
 </template>
 
 <style>
-.bp-case-head { padding-top: var(--space-2xl); }
+.bp-case-head { padding-top: var(--space-3xl); }
 .bp-case-grid { display: grid; gap: var(--space-xl) var(--gap-columns); align-items: end; }
 @media (min-width: 64rem) { .bp-case-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
-.bp-case-title { margin-top: var(--space-md); font-size: clamp(2.25rem, 3vw + 1rem, 3.75rem); max-width: 18ch; }
+.bp-case-title { margin-top: var(--space-md); font-size: clamp(2.125rem, 2.8vw + 1rem, 3.5rem); max-width: 18ch; }
 .bp-case-lede { margin-top: var(--space-lg); max-width: 52ch; }
-.bp-case-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bp-case-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--color-paper-2); box-shadow: 8px 8px 0 var(--color-brand-line); }
 .bp-case-h2 { font-size: var(--text-2xl); max-width: 26ch; }
 
+/* the brand band: each figure stands on a block that rises with the scroll, taller for the later ones */
+.bp-brand-band { overflow: clip; }
 .bp-stats { display: grid; gap: var(--space-xl) var(--gap-columns); margin: var(--space-xl) 0 0; padding: 0; list-style: none; }
 @media (min-width: 48rem) { .bp-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .bp-stats li { display: grid; gap: var(--space-sm); align-content: start; padding-top: var(--space-md); border-top: var(--rule-heavy) solid var(--color-rule); }
-.bp-stat-value { font: 600 clamp(1.75rem, 3vw, 3rem)/1.05 var(--font-display); letter-spacing: var(--tracking-display); text-transform: uppercase; color: var(--color-ink); overflow-wrap: break-word; min-width: 0; }
+.as-stat-block { position: relative; height: 180px; }
+.as-stat-rig { position: absolute; left: 30%; top: 56px; transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(-45deg); }
+.as-stat-slab { --w: 64px; --t: calc(30px + var(--i) * 26px); left: -32px; top: -32px; width: var(--w); height: var(--w);
+  --color-face-top: var(--color-brand-ink); --color-face-left: color-mix(in oklab, var(--color-brand-ink) 70%, var(--color-brand)); --color-face-right: color-mix(in oklab, var(--color-brand-ink) 45%, var(--color-brand)); --color-face-edge: var(--color-brand); }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.motion-paused) .as-stat-rig { transform: rotateX(calc(58deg + var(--rx, 0deg))) rotateZ(calc(-45deg + var(--ry, 0deg) * 3)); transition: transform var(--dur-long) var(--ease-out); }
+  html:not(.motion-paused) .as-stat-slab { transform: translateZ(calc(max(var(--p, 0) * -1, 0) * (var(--i) + 1) * 40px)); }
+}
+.bp-stat-value { font: 700 clamp(1.75rem, 3vw, 2.75rem)/1.05 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); overflow-wrap: break-word; min-width: 0; }
 .bp-stat-label { color: var(--color-ink-2); }
 
 .bp-case-body { display: grid; gap: var(--space-xl) var(--gap-columns); }
@@ -201,7 +227,7 @@ onBeforeUnmount(() => io?.disconnect())
   .bp-parts-nav { display: block; position: sticky; top: calc(var(--ui-header-height) + var(--space-xl)); align-self: start; }
 }
 .bp-parts-nav ol { margin: var(--space-sm) 0 0; padding: 0; list-style: none; border-left: var(--rule-hair) solid var(--color-rule-2); }
-.bp-parts-link { display: flex; gap: var(--space-sm); padding: var(--space-xs) var(--space-md); margin-left: -1px; border-left: var(--rule-hair) solid transparent;
+.bp-parts-link { display: flex; gap: var(--space-sm); padding: var(--space-xs) var(--space-md); margin-left: -1px; border-left: 3px solid transparent;
   color: var(--color-muted); font-size: var(--text-sm); text-decoration: none; transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
 .bp-parts-link:hover { color: var(--color-ink); }
 .bp-parts-link[aria-current="true"] { color: var(--color-ink); border-left-color: var(--color-ink); }
@@ -209,12 +235,14 @@ onBeforeUnmount(() => io?.disconnect())
 .bp-parts-link .bp-num { color: inherit; }
 .bp-case-parts { display: grid; gap: var(--space-3xl); }
 .bp-part { display: grid; gap: var(--space-md); }
+.bp-part > .bp-num { font: 700 var(--text-xl)/1 var(--font-display); }
 .bp-part p { font-size: var(--text-lead); line-height: 1.6; max-width: 62ch; }
 .bp-part .bp-ticks li { font-size: var(--text-lead); line-height: 1.55; }
 
 .bp-next-wrap { padding-bottom: var(--section-gap-s); }
-.bp-next { padding: var(--space-lg); border: var(--rule-hair) solid var(--color-rule); }
-.bp-next-title { display: block; margin-top: var(--space-sm); font: 600 var(--text-2xl)/1.1 var(--font-display); text-transform: uppercase; color: var(--color-ink); text-decoration: none; max-width: 30ch; }
+.bp-next { padding: var(--space-lg); background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); box-shadow: 8px 8px 0 var(--color-brand-line); transition: translate var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
+.bp-next:hover { translate: -3px -3px; box-shadow: 11px 11px 0 var(--color-brand-line); }
+.bp-next-title { display: block; margin-top: var(--space-sm); font: 700 var(--text-2xl)/1.1 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); text-decoration: none; max-width: 30ch; }
 .bp-next-title::after { content: ""; position: absolute; inset: 0; }
 .bp-next-title:focus-visible { outline: none; }
 </style>
