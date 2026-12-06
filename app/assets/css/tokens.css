@@ -30,6 +30,11 @@
   /* the objects on the road */
   --color-btc: #f7931a; --color-btc-dark: #c46f09; --color-btc-ink: #ffffff;
   --color-sheet: #fffdf4; --color-bag: #ffffff; --color-bag-shade: #dfeee5; --color-bag-edge: #0d3b25;
+  /* the footer: a macOS Terminal window on a dark desk */
+  --term-desk: #121214; --term-bg: #1e1e1e; --term-bar: #323233; --term-bar-ink: #a1a1a6; --term-rule: #3a3a3c;
+  --term-ink: #e8e8ed; --term-muted: #98989d; --term-prompt: #32d74b; --term-path: #64d2ff; --term-key: #ffd60a; --term-link: #e8e8ed;
+  --term-red: #ff5f57; --term-amber: #febc2e; --term-green: #28c840;
+  --font-term: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
   --shadow-slab: 0 18px 30px -18px rgb(11 42 48 / 0.45);
 
   --font-display: "Encode Sans Expanded", ui-sans-serif, sans-serif;

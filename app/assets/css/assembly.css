@@ -127,3 +127,7 @@ html.as-case {
 }
 html.as-case--ioco { color-scheme: light; }
 html.as-case .as-contact { --shape-bg: var(--color-paper-2); }
+
+/* small label/value runs, used by the contact block and /about */
+.bp-footer-value { margin-top: var(--space-2xs); color: var(--color-ink); }
+.bp-footer-list { display: grid; gap: var(--space-2xs); margin: var(--space-2xs) 0 0; padding: 0; list-style: none; overflow-wrap: anywhere; }

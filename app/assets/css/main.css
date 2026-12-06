@@ -3,6 +3,7 @@
  * hero: Stage (/), headline left, an isometric stack of the four layers I build (data, services, interface, delivery) on the right, opening as the page scrolls · nav: wordmark left, links right · footer: a title block
  * signature: the CSS 3D isometric stack, and the four employers stacked as floors that drop into place as the experience section scrolls in · motion: scroll-linked lift (v-depth), pointer tilt (v-tilt), a blueprint grid in two layers drifting at different rates; all still under motion-paused or reduced motion */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, a drafting sheet is close to the old Blueprint, so it goes light and teal and draws in volume, not lines */
+/* Hallmark · waive 47a: the footer is a macOS Terminal window by the owner's request; mono is its material there and only there */
 /* Hallmark · waive 48 on brands.css: the per-company theme blocks the brief keeps, declared theme blocks by design */
 /* Hallmark · dropped the Hairline stack figure (HairlineStage.vue) · the isometric stack replaces it */
 @import "tailwindcss";

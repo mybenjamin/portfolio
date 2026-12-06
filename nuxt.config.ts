@@ -58,7 +58,8 @@ export default defineNuxtConfig({
   fonts: {
     families: [
       { name: 'Encode Sans Expanded', provider: 'google', weights: [600, 700] },
-      { name: 'IBM Plex Sans', provider: 'google', weights: [400, 500] }
+      { name: 'IBM Plex Sans', provider: 'google', weights: [400, 500] },
+      { name: 'JetBrains Mono', provider: 'google', weights: [400, 700] }
     ]
   }
 })
