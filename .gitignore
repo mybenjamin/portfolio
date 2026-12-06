@@ -23,5 +23,3 @@ logs
 .env.*
 !.env.example
 
-# Hairline previews
-hairline/hairline-*
