@@ -11,35 +11,37 @@ const startYear = (period: string) => Number.parseInt(period, 10)
 const first = startYear(timeline[0]!.period)
 const now = new Date().getFullYear()
 const span = Math.max(now - first, 1)
-const ticks = timeline.map(c => ({ year: startYear(c.period), at: ((startYear(c.period) - first) / span) * 100 }))
+/* one block per year on the span's beam */
+const years = Array.from({ length: span }, (_, i) => first + i)
 
-/* the hero drawing's read-out, in words */
-const layers: Record<string, string> = {
-  rest: 'All three',
-  ui: 'UI, Nuxt',
-  bff: 'BFF, NestJS',
-  apis: 'Internal APIs'
-}
-const layer = ref('rest')
+/* the hero stack: the layers I build, bottom up, named from the toolkit */
+const group = (name: string) => skills.find(g => g.group === name)?.items ?? []
+const pick = (name: string, items: string[]) => group(name).filter(i => items.includes(i))
+const layers = [
+  { title: 'Data', detail: [...pick('Backend', ['Microsoft SQL Server']), ...pick('Languages', ['T-SQL'])].join(', ') },
+  { title: 'Services', detail: pick('Backend', ['Node.js', 'NestJS', 'ASP.NET MVC']).join(', ') },
+  { title: 'Interface', detail: pick('Frontend', ['Vue.js', 'Nuxt', 'Angular', 'React']).join(', ') },
+  { title: 'Delivery', detail: pick('Tools & platforms', ['Docker', 'Azure', 'Google Cloud']).join(', ') }
+]
 </script>
 
 <template>
   <div>
-    <!-- Hero -->
+    <!-- Hero: an isometric stack of the layers I build -->
     <section
       id="hero"
-      class="bp-hero"
+      class="as-hero"
       aria-labelledby="hero-title"
     >
-      <div class="bp-shell bp-hero-grid">
-        <div class="bp-hero-copy">
+      <div class="bp-shell as-hero-grid">
+        <div class="as-hero-copy">
           <h1 id="hero-title">
             Fast, accessible front-ends
           </h1>
-          <p class="bp-lead bp-hero-lead">
+          <p class="bp-lead as-hero-lead">
             Software engineer in Cape Town. {{ profile.availability }}.
           </p>
-          <div class="bp-actions bp-hero-actions">
+          <div class="bp-actions as-hero-actions">
             <a
               :href="`mailto:${profile.email}`"
               class="bp-btn bp-btn--primary"
@@ -52,156 +54,164 @@ const layer = ref('rest')
             </NuxtLink>
           </div>
         </div>
-
-        <figure class="bp-fig bp-hero-fig">
-          <div class="bp-grid bp-hero-stage">
-            <HairlineStage
-              name="stack"
-              label="An isometric drawing of the Superbalist storefront in three layers: internal APIs, the NestJS BFF and the Nuxt UI. Point at a layer to open the stack there."
-              @read="layer = $event"
-            />
-          </div>
-          <dl class="bp-block bp-hero-block">
-            <div>
-              <dt>Drawing</dt>
-              <dd>Superbalist storefront</dd>
-            </div>
-            <div>
-              <dt>Layer</dt>
-              <dd aria-live="polite">
-                {{ layers[layer] ?? layer }}
-              </dd>
-            </div>
-            <div>
-              <dt>Scale</dt>
-              <dd class="bp-num">
-                {{ caseStudies[0]!.stats[0]!.value }} users
-              </dd>
-            </div>
-          </dl>
-          <figcaption class="bp-sr">
-            Point at a layer to open the stack there.
-          </figcaption>
-        </figure>
+        <IsoStack
+          class="as-hero-stack"
+          mode="open"
+          :layers="layers"
+          :label="`An isometric stack of the four layers I build, bottom up: ${layers.map(l => `${l.title}, ${l.detail}`).join('; ')}.`"
+        />
       </div>
     </section>
 
-    <!-- The span of the career, measured -->
+    <!-- The span: a stepped section, one block per year rising in a wave -->
     <section
-      class="bp-section bp-band"
+      v-depth
+      class="bp-section as-shape as-shape--step as-span"
       aria-labelledby="span-title"
     >
       <div class="bp-shell">
-        <h2
-          id="span-title"
-          class="bp-span-figure"
-        >
-          {{ span }} years
-        </h2>
+        <div class="as-span-top">
+          <h2
+            id="span-title"
+            class="as-span-figure"
+          >
+            {{ span }} years
+          </h2>
+          <p class="bp-lead as-span-lead">
+            {{ profile.intro }}
+          </p>
+        </div>
         <div
-          v-reveal
-          class="bp-dim bp-span-dim"
+          class="as-beam"
           aria-hidden="true"
-        />
-        <div class="bp-dim-ends">
+        >
+          <div class="as-beam-rig">
+            <div
+              v-for="(y, i) in years"
+              :key="y"
+              class="as-slab as-beam-block"
+              :style="{ '--i': i, '--n': years.length }"
+            >
+              <div class="as-face as-top" />
+              <div class="as-face as-front" />
+              <div class="as-face as-side" />
+            </div>
+          </div>
+        </div>
+        <div
+          class="as-dim"
+          aria-hidden="true"
+        >
           <span class="bp-num">{{ first }}</span>
+          <span class="as-dim-line" />
           <span class="bp-num">{{ now }}</span>
         </div>
-        <p class="bp-lead bp-span-lead">
-          {{ profile.intro }}
-        </p>
       </div>
     </section>
 
-    <!-- Work -->
+    <!-- Work: a slanted slab, the modules set out as a staircase -->
     <section
       id="work"
-      class="bp-section"
+      class="bp-section as-shape as-shape--slant as-work"
       aria-labelledby="work-title"
     >
       <div class="bp-shell">
-        <div class="bp-head">
+        <div class="as-work-head">
           <h2 id="work-title">
             Selected work
           </h2>
           <p>Three case studies, newest first: what each team needed, and the part I built.</p>
         </div>
-        <table class="bp-register bp-work">
-          <thead>
-            <tr>
-              <th scope="col">
-                No.
-              </th>
-              <th scope="col">
-                Project
-              </th>
-              <th scope="col">
-                Field
-              </th>
-              <th scope="col">
-                Years
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr
-              v-for="(c, i) in caseStudies"
-              :key="c.slug"
-              :class="`bp-row-link brand-${c.brand}`"
-            >
-              <td class="bp-num">
-                {{ pad(i + 1) }}
-              </td>
-              <td>
-                <h3 class="bp-work-company">
-                  <NuxtLink :to="`/work/${c.slug}`">
-                    <span
-                      :class="`brand-${c.brand} bp-swatch`"
-                      aria-hidden="true"
-                    />{{ c.company }}
-                  </NuxtLink>
+        <ol class="as-deck">
+          <li
+            v-for="(c, i) in caseStudies"
+            :key="c.slug"
+            v-depth
+            :class="`as-deck-card as-job--${c.brand}`"
+            :style="{ '--i': i }"
+          >
+            <div class="as-deck-inner">
+              <div class="as-deck-copy">
+                <p class="as-deck-meta">
+                  <span class="bp-num">{{ pad(i + 1) }} of {{ pad(caseStudies.length) }}</span>
+                  <span>{{ c.period }}</span>
+                </p>
+                <h3 class="as-deck-company">
+                  {{ c.company }}
                 </h3>
-                <p class="bp-work-title">
+                <p class="as-deck-title">
                   {{ c.title }}
                 </p>
-              </td>
-              <td class="bp-work-field">
-                {{ c.category }}
-              </td>
-              <td class="bp-work-years">
-                {{ c.period }}
-              </td>
-            </tr>
-          </tbody>
-        </table>
+                <p class="as-deck-summary">
+                  {{ c.summary }}
+                </p>
+                <ul class="as-deck-stats">
+                  <li
+                    v-for="st in c.stats"
+                    :key="st.label"
+                  >
+                    <b>{{ st.value }}</b>
+                    <span>{{ st.label }}</span>
+                  </li>
+                </ul>
+                <NuxtLink
+                  :to="`/work/${c.slug}`"
+                  class="as-deck-link"
+                >
+                  Read the {{ c.company }} case study
+                </NuxtLink>
+              </div>
+              <div
+                class="as-deck-object as-drift"
+                style="--d: -60"
+              >
+                <JobObject
+                  :kind="c.brand"
+                  :year="Number.parseInt(c.period.replace(/^\D+/, ''), 10)"
+                />
+              </div>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- What I do -->
+    <!-- What I do: a notched section, the three pillars standing on rising steps -->
     <section
       id="about"
-      class="bp-section"
+      class="bp-section as-shape as-shape--notch as-what"
       aria-labelledby="what-title"
     >
-      <div class="bp-shell">
-        <div class="bp-head bp-head--top">
+      <div class="bp-shell as-what-grid">
+        <div class="as-what-copy">
           <h2 id="what-title">
             What I do
           </h2>
-          <div class="bp-what-copy">
-            <p
-              v-for="p in whatIDo.paragraphs"
-              :key="p"
-            >
-              {{ p }}
-            </p>
-          </div>
-        </div>
-        <ul class="bp-elevation">
-          <li
-            v-for="p in whatIDo.pillars"
-            :key="p.title"
+          <p
+            v-for="p in whatIDo.paragraphs"
+            :key="p"
           >
+            {{ p }}
+          </p>
+        </div>
+        <ul class="as-stairs">
+          <li
+            v-for="(p, i) in whatIDo.pillars"
+            :key="p.title"
+            :style="{ '--i': i }"
+          >
+            <div
+              class="as-step"
+              aria-hidden="true"
+            >
+              <div class="as-step-rig">
+                <div class="as-slab as-step-slab">
+                  <div class="as-face as-top" />
+                  <div class="as-face as-front" />
+                  <div class="as-face as-side" />
+                </div>
+              </div>
+            </div>
             <h3>{{ p.title }}</h3>
             <p>{{ p.text }}</p>
           </li>
@@ -209,108 +219,74 @@ const layer = ref('rest')
       </div>
     </section>
 
-    <!-- Experience -->
+    <!-- Experience: a long road, each job in its own colours -->
     <section
       id="experience"
-      class="bp-section bp-band"
+      class="as-experience"
       aria-labelledby="exp-title"
     >
-      <div class="bp-shell">
-        <div class="bp-head">
-          <h2 id="exp-title">
-            How I got here
-          </h2>
-          <p>
-            I started in consulting, building Vue front-ends and admin tools for clients, then moved into product teams where I could own what I ship.
-            <NuxtLink
-              to="/about"
-              class="bp-link"
-            >The longer version</NuxtLink>
-          </p>
-        </div>
-
-        <div
-          class="bp-run"
-          aria-hidden="true"
-        >
-          <div class="bp-dim" />
-          <span
-            v-for="t in ticks"
-            :key="t.year"
-            class="bp-run-tick"
-            :style="{ left: `${t.at}%` }"
-          >
-            <span class="bp-num">{{ t.year }}</span>
-          </span>
-        </div>
-
-        <ol class="bp-stages">
-          <li
-            v-for="c in timeline"
-            :key="c.company"
-            :class="`bp-brand-card brand-${c.brand}`"
-          >
-            <span class="bp-num bp-stage-years">{{ c.period }}</span>
-            <h3>{{ c.company }}</h3>
-            <p class="bp-stage-title">
-              {{ c.title }}
-            </p>
-            <p class="bp-label">
-              Picked up: {{ c.pickedUp }}
-            </p>
-          </li>
-        </ol>
+      <div class="bp-shell as-exp-head">
+        <h2 id="exp-title">
+          How I got here
+        </h2>
+        <p>
+          I started in consulting, building Vue front-ends and admin tools for clients, then moved into product teams where I could own what I ship.
+          <NuxtLink
+            to="/about"
+            class="bp-link"
+          >The longer version</NuxtLink>
+        </p>
       </div>
+      <JobRoad />
     </section>
 
-    <!-- Toolkit -->
+    <!-- Toolkit: a ridged section, each group a stack of tiles, one per tool -->
     <section
       id="toolkit"
-      class="bp-section"
+      class="bp-section as-shape as-shape--ridge as-toolkit"
       aria-labelledby="tools-title"
     >
       <div class="bp-shell">
-        <div class="bp-head">
+        <div class="as-toolkit-head">
           <h2 id="tools-title">
             Toolkit
           </h2>
           <p>What I reach for day to day, and what I’ve shipped with before.</p>
         </div>
-        <table class="bp-register bp-tools">
-          <thead>
-            <tr>
-              <th scope="col">
-                Group
-              </th>
-              <th scope="col">
-                Tools
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr
-              v-for="g in skills"
-              :key="g.group"
+        <ul class="as-stacks">
+          <li
+            v-for="g in skills"
+            :key="g.group"
+            class="as-techstack"
+          >
+            <div
+              class="as-techstack-pile"
+              aria-hidden="true"
             >
-              <th
-                scope="row"
-                class="bp-tools-group"
-              >
-                {{ g.group }}
-              </th>
-              <td>{{ g.items.join(', ') }}</td>
-            </tr>
-            <tr>
-              <th
-                scope="row"
-                class="bp-tools-group"
-              >
-                Certification
-              </th>
-              <td>{{ certifications.join(', ') }}</td>
-            </tr>
-          </tbody>
-        </table>
+              <div class="as-techstack-rig">
+                <div
+                  v-for="(item, i) in g.items"
+                  :key="item"
+                  class="as-slab as-tile"
+                  :style="{ '--i': i }"
+                >
+                  <div class="as-face as-top">
+                    <span class="as-tile-name">{{ item }}</span>
+                  </div>
+                  <div class="as-face as-front" />
+                  <div class="as-face as-side" />
+                </div>
+              </div>
+            </div>
+            <h3>{{ g.group }}</h3>
+            <p class="as-techstack-items">
+              {{ g.items.join(', ') }}
+            </p>
+          </li>
+        </ul>
+        <p class="as-cert">
+          <span class="bp-label">Certification</span> {{ certifications.join(', ') }}
+        </p>
       </div>
     </section>
 
@@ -319,68 +295,119 @@ const layer = ref('rest')
 </template>
 
 <style>
-/* hero: copy on the left, the drawing on the right; one screen at 1280 x 800 */
-.bp-hero { padding: var(--space-2xl) 0 var(--section-gap-s); }
-.bp-hero-grid { display: grid; gap: var(--space-xl) var(--gap-columns); align-items: center; }
+/* hero */
+.as-hero { padding: var(--space-2xl) 0 var(--section-gap-s); }
+.as-hero-grid { display: grid; gap: var(--space-xl) var(--gap-columns); align-items: center; }
 @media (min-width: 60rem) {
-  .bp-hero-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
-  .bp-hero { min-height: calc(100svh - var(--ui-header-height)); display: grid; align-items: center; padding-block: var(--space-xl); }
+  .as-hero-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .as-hero { min-height: calc(100svh - var(--ui-header-height)); display: grid; align-items: center; padding-block: var(--space-xl); }
 }
-.bp-hero h1 { text-wrap: balance; font-size: clamp(2.75rem, 4.6vw + 0.5rem, 5rem); max-width: 11ch; border-top: var(--rule-hair) solid var(--color-rule); padding-top: var(--space-lg); }
-.bp-hero-lead { margin-top: var(--space-lg); }
-.bp-hero-actions { margin-top: var(--space-xl); }
-.bp-hero-fig { margin: 0; padding: var(--sheet-inset); }
-.bp-hero-stage { max-width: 520px; margin-inline: auto; }
-.bp-hero-block { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--space-md); }
-@media (max-width: 30rem) { .bp-hero-block { grid-template-columns: minmax(0, 1fr); } }
+.as-hero h1 { font-size: var(--text-display); max-width: 12ch; }
+.as-hero-lead { margin-top: var(--space-lg); }
+.as-hero-actions { margin-top: var(--space-xl); }
 
-/* the span */
-.bp-span-figure { font-size: clamp(4rem, 12vw, 10rem); line-height: 0.9; max-width: none; font-variant-numeric: tabular-nums; }
-.bp-span-dim { margin-top: var(--space-xl); }
-.bp-span-lead { margin-top: var(--space-xl); max-width: 52ch; }
+/* span: the figure over its lead, then a beam of year blocks rising in a wave */
+.as-span { --shape-bg: var(--color-paper-2); padding-top: calc(var(--section-gap-s) + 32px); }
+.as-span-top { display: grid; gap: var(--space-lg) var(--gap-columns); align-items: end; }
+@media (min-width: 60rem) { .as-span-top { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); } }
+.as-span-figure { font-size: clamp(4.5rem, 12vw, 11rem); line-height: 0.85; max-width: none; font-variant-numeric: tabular-nums; }
+.as-span-lead { max-width: 52ch; }
+.as-beam { position: relative; height: 170px; margin-top: var(--space-xl); }
+.as-beam-rig { position: absolute; left: 4%; top: 60px; transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(-45deg); }
+.as-beam-block { --w: clamp(36px, 5vw, 64px); --t: calc(var(--w) * (0.4 + var(--i) * 0.12)); width: var(--w); height: var(--w);
+  left: calc(var(--i) * var(--w) * 0.8); top: calc(var(--i) * var(--w) * 0.8); transform: translateZ(var(--t)); }
+.as-beam-block:last-child { --color-face-top: var(--color-teal); --color-face-left: var(--color-face-right); }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.motion-paused) .as-beam-block { transform: translateZ(calc(var(--t) + sin(var(--i) * 0.9 + var(--p, 0) * 6) * 14px)); }
+}
+.as-dim { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-sm); margin-top: var(--space-lg); }
+.as-dim-line { position: relative; height: var(--rule-hair); background: var(--color-ink); }
+.as-dim-line::before, .as-dim-line::after { content: ""; position: absolute; top: calc(var(--tick) / -2); width: var(--rule-hair); height: var(--tick); background: var(--color-ink); transform: rotate(45deg); }
+.as-dim-line::before { left: 0; }
+.as-dim-line::after { right: 0; }
 
-/* work register */
-.bp-work-company { font-size: var(--text-title); }
-.bp-work-company a { color: inherit; text-decoration: none; }
-.bp-work-title { margin-top: var(--space-2xs); color: var(--color-ink-2); max-width: 44ch; }
-.bp-work-field, .bp-work-years { color: var(--color-ink-2); font-size: var(--text-sm); }
-.bp-work td:first-child { width: 4.5rem; }
+/* work: the slanted slab, the case studies as cards that stack on each other as you scroll */
+.as-work { --shape-bg: var(--color-face-top); padding-block: calc(var(--section-gap-s) + 48px); }
+.as-work-head { display: grid; gap: var(--space-sm); max-width: 40rem; margin-bottom: var(--space-2xl); }
+.as-work-head h2 { font-size: var(--text-section); }
+.as-deck { display: grid; gap: var(--space-3xl); margin: 0; padding: 0; list-style: none; }
+.as-deck-card { position: sticky; top: calc(var(--ui-header-height) + var(--space-lg) + var(--i) * var(--space-lg)); }
+.as-deck-inner { display: grid; gap: var(--space-xl) var(--gap-columns); align-items: center; min-height: min(78vh, 680px); padding: var(--space-2xl) var(--space-2xl);
+  background: var(--job-bg); color: var(--job-ink); border: var(--rule-heavy) solid var(--color-face-edge); box-shadow: 10px 10px 0 var(--color-face-edge); transform-origin: 50% 0; }
+@media (min-width: 56rem) { .as-deck-inner { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+@media (prefers-reduced-motion: no-preference) {
+  /* once a card has passed the middle it sinks back a little as the next one covers it */
+  html:not(.motion-paused) .as-deck-inner { transform: scale(calc(1 - clamp(0, var(--p, 0) - 0.15, 0.6) * 0.12)); }
+}
+.as-deck-copy { display: grid; gap: var(--space-sm); align-content: center; }
+.as-deck-meta { display: flex; justify-content: space-between; gap: var(--space-md); font-size: var(--text-sm); font-weight: 500; color: var(--job-muted); }
+.as-deck-meta .bp-num { color: inherit; }
+.as-deck-company { font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 0.95; color: var(--job-ink); }
+.as-deck-title { font: 600 var(--text-xl)/1.25 var(--font-display); color: var(--job-ink); max-width: 28ch; }
+.as-deck-summary { color: var(--job-ink); max-width: 52ch; }
+.as-deck-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); margin: var(--space-sm) 0 0; padding: var(--space-md) 0 0; list-style: none;
+  border-top: var(--rule-hair) solid color-mix(in oklab, var(--job-ink) 35%, transparent); }
+.as-deck-stats li { display: grid; gap: var(--space-2xs); align-content: start; min-width: 0; }
+.as-deck-stats b { font: 700 clamp(1.25rem, 2vw, 1.75rem)/1.05 var(--font-display); color: var(--job-ink); overflow-wrap: break-word; }
+.as-deck-stats span { font-size: var(--text-sm); color: var(--job-muted); }
+.as-deck-link { justify-self: start; margin-top: var(--space-sm); color: var(--job-ink); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+.as-deck-link:hover { text-decoration-color: transparent; }
+.as-deck-link:focus-visible { outline: 2px solid var(--job-ink); outline-offset: 4px; }
+.as-deck-object { position: relative; }
+@media (max-width: 40rem) {
+  .as-deck-card { position: static; }
+  .as-deck-inner { padding: var(--space-xl) var(--space-lg); min-height: auto; }
+  .as-deck-stats { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* what I do: copy on the left, three pillars standing on rising steps */
+.as-what { --shape-bg: var(--color-paper-2); padding-top: calc(var(--section-gap-s) + 24px); }
+.as-what-grid { display: grid; gap: var(--space-2xl) var(--gap-columns); align-items: end; }
+@media (min-width: 64rem) { .as-what-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+.as-what-copy { display: grid; gap: var(--space-md); }
+.as-what-copy h2 { font-size: var(--text-section); margin-bottom: var(--space-sm); }
+.as-stairs { display: grid; gap: var(--space-xl) var(--gap-columns); margin: 0; padding: 0; list-style: none; align-items: end; }
+@media (min-width: 48rem) { .as-stairs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.as-stairs li { display: grid; gap: var(--space-xs); align-content: end; }
+.as-stairs h3 { font-size: var(--text-lg); }
+.as-step { position: relative; height: calc(120px + var(--i) * 56px); }
+.as-step-rig { position: absolute; left: 40%; top: 50px; transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(-45deg); }
+.as-step-slab { --w: 92px; --t: calc(30px + var(--i) * 56px); left: -46px; top: -46px; width: var(--w); height: var(--w); }
+.as-stairs li:nth-child(2) .as-step-slab { --color-face-top: var(--color-face-left); }
+.as-stairs li:nth-child(3) .as-step-slab { --color-face-top: var(--color-teal); }
 @media (max-width: 48rem) {
-  .bp-work thead { display: none; }
-  .bp-work tr { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); border-top: var(--rule-hair) solid var(--color-rule-2); }
-  .bp-work td { border: 0 !important; padding-block: var(--space-xs); }
-  .bp-work td:first-child { grid-row: span 3; width: auto; padding-top: var(--space-md); }
-  .bp-work td:nth-child(2) { padding-top: var(--space-md); }
-  .bp-work td:last-child { padding-bottom: var(--space-md); }
+  .as-step { height: 110px; }
+  .as-step-slab { --t: 40px; }
 }
 
-/* what I do: three elevations parted by heavy lines */
-.bp-what-copy { display: grid; gap: var(--space-md); }
-.bp-elevation { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-top: var(--rule-heavy) solid var(--color-rule); }
-.bp-elevation li { padding: var(--space-lg) 0; display: grid; gap: var(--space-xs); align-content: start; }
-.bp-elevation li + li { border-top: var(--rule-hair) solid var(--color-rule-2); }
-@media (min-width: 48rem) {
-  .bp-elevation { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .bp-elevation li { padding: var(--space-lg) var(--space-lg) 0; }
-  .bp-elevation li:first-child { padding-left: 0; }
-  .bp-elevation li + li { border-top: 0; border-left: var(--rule-heavy) solid var(--color-rule); }
+/* experience: the heading, then the road runs full width */
+.as-experience { padding-top: var(--section-gap-s); }
+.as-exp-head { display: grid; gap: var(--space-md) var(--gap-columns); margin-bottom: var(--space-2xl); }
+@media (min-width: 60rem) { .as-exp-head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; } }
+.as-exp-head h2 { font-size: var(--text-section); }
+.as-exp-head p { max-width: 48ch; }
+
+/* toolkit: a pile of tiles per group, one tile per tool */
+.as-toolkit { --shape-bg: var(--color-petrol); color: var(--color-petrol-muted); padding-top: calc(var(--section-gap-s) + 40px); }
+.as-toolkit h2, .as-toolkit h3 { color: var(--color-petrol-ink); }
+.as-toolkit-head { display: grid; gap: var(--space-sm); justify-items: center; text-align: center; margin-bottom: var(--space-2xl); }
+.as-toolkit-head h2 { font-size: var(--text-section); }
+.as-stacks { display: grid; gap: var(--space-2xl) var(--gap-columns); margin: 0; padding: 0; list-style: none; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); align-items: end; }
+.as-techstack { display: grid; gap: var(--space-xs); align-content: end; }
+.as-techstack-pile { position: relative; height: 300px; }
+.as-techstack-rig { position: absolute; left: 50%; bottom: 70px; transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(-45deg); }
+.as-tile { --w: 120px; --t: 9px; --lift: 13px; left: -60px; top: -60px; width: var(--w); height: var(--w); transform: translateZ(calc(var(--i) * var(--lift)));
+  transition: transform var(--dur-long) var(--ease-out); }
+.as-tile:nth-child(odd) { --color-face-top: var(--color-teal); }
+.as-tile-name { position: absolute; left: 10px; bottom: 8px; right: 8px; font: 600 var(--text-sm)/1.1 var(--font-display); color: var(--color-petrol); opacity: 0; }
+.as-tile:nth-child(odd) .as-tile-name { color: var(--color-teal-ink); }
+.as-tile:last-child .as-tile-name { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  /* pointing at a pile fans it open */
+  html:not(.motion-paused) .as-techstack:hover .as-tile { --lift: 22px; }
 }
-
-/* experience: one measured run, then the stages */
-.bp-run { position: relative; margin-top: var(--space-2xl); padding-top: var(--space-xl); }
-.bp-run-tick { position: absolute; top: 0; transform: translateX(-50%); }
-.bp-run-tick::after { content: ""; position: absolute; left: 50%; top: calc(var(--space-xl) - var(--space-sm)); width: var(--rule-hair); height: var(--space-lg); background: var(--color-rule); }
-.bp-run-tick:first-of-type { transform: none; }
-.bp-run-tick:first-of-type::after { left: 0; }
-.bp-stages { display: grid; gap: var(--space-xl) var(--gap-columns); margin: var(--space-xl) 0 0; padding: 0; list-style: none; }
-@media (min-width: 48rem) { .bp-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 64rem) { .bp-stages { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.bp-stages li { display: grid; gap: var(--space-xs); align-content: start; }
-.bp-stage-years { font-size: var(--text-sm); }
-.bp-stage-title { color: var(--color-ink-2); }
-@media (max-width: 40rem) { .bp-run { display: none; } }
-
-/* toolkit */
-.bp-tools th.bp-tools-group { width: 28%; padding: var(--space-md); font-size: var(--text-md); font-weight: 500; color: var(--color-ink); border-bottom: 0; border-top: var(--rule-hair) solid var(--color-rule-2); vertical-align: top; }
-.bp-tools td { color: var(--color-ink-2); }
+.as-techstack-items { font-size: var(--text-sm); color: var(--color-petrol-muted); }
+@media (max-width: 40rem) { .as-techstack-pile { height: 240px; } .as-tile { --lift: 10px; } }
+.as-cert { margin-top: var(--space-2xl); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-petrol-muted); color: var(--color-petrol-ink); }
+.as-cert .bp-label { display: block; color: var(--color-petrol-muted); }
 </style>

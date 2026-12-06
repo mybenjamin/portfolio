@@ -30,4 +30,4 @@ Pushing to `main` runs `.github/workflows/deploy.yml`, which lints, runs `npm ru
 
 ## Design
 
-The Blueprint theme (Prussian-blue sheet, white line ink, Chakra Petch over IBM Plex) lives in `app/assets/css/` (`tokens.css`, `base.css`, `blueprint.css`). The hero drawing is a [Hairline](https://www.npmjs.com/package/@lucasmarkes/hairline) figure: see [`hairline/README.md`](hairline/README.md).
+The Assembly theme (a pale drafting sheet, petrol ink, IOCO teal, Encode Sans Expanded over IBM Plex Sans) lives in `app/assets/css/` (`tokens.css`, `base.css`, `assembly.css`). The isometric stacks are CSS 3D (`app/components/IsoStack.vue`), the blueprint grid behind the site is `app/components/SheetGrid.vue`, and scroll depth and pointer tilt come from the `v-depth` and `v-tilt` directives in `app/plugins/depth.client.ts`. All motion stops under the pause-motion toggle or reduced motion.

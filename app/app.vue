@@ -24,6 +24,7 @@ useSeoMeta({
 <template>
   <UApp>
     <div id="top" />
+    <SheetGrid />
     <a
       href="#main"
       class="bp-skip"

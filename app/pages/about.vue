@@ -23,7 +23,7 @@ useSeoMeta({
     </header>
 
     <section
-      class="bp-section bp-band"
+      class="bp-section"
       aria-labelledby="longer"
     >
       <div class="bp-shell">
@@ -37,7 +37,9 @@ useSeoMeta({
           <li
             v-for="c in chapters"
             :key="c.company"
-            :class="`bp-chapter bp-brand-row brand-${c.brand}`"
+            v-depth
+            class="bp-chapter"
+            :style="{ '--color-chapter-edge': `var(--chapter-${c.brand})` }"
           >
             <div class="bp-chapter-meta">
               <span class="bp-num bp-chapter-label">{{ c.label }}</span>
@@ -46,7 +48,7 @@ useSeoMeta({
             <div class="bp-chapter-main">
               <p class="bp-label">
                 <span
-                  class="bp-swatch"
+                  :class="`brand-${c.brand} bp-swatch`"
                   aria-hidden="true"
                 />{{ c.company }}, {{ c.role.toLowerCase() }}
               </p>
@@ -70,7 +72,7 @@ useSeoMeta({
     </section>
 
     <section
-      class="bp-section"
+      class="bp-section as-petrol"
       aria-labelledby="next-title"
     >
       <div class="bp-shell">
@@ -131,20 +133,24 @@ useSeoMeta({
 </template>
 
 <style>
-.bp-about-head { padding-top: var(--space-2xl); }
+.bp-about-head { padding-top: var(--space-3xl); }
 .bp-about-grid { display: grid; gap: var(--space-xl) var(--gap-columns); align-items: end; }
 @media (min-width: 64rem) { .bp-about-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); } }
-.bp-about-grid h1 { font-size: clamp(2.75rem, 4.6vw + 0.5rem, 5rem); }
+.bp-about-grid h1 { font-size: var(--text-display); }
 .bp-about-intro { display: grid; gap: var(--space-md); }
 .bp-about-h2 { font-size: var(--text-section); margin-bottom: var(--space-xl); }
 
-.bp-chapters { margin: 0; padding: 0; list-style: none; border-top: var(--rule-heavy) solid var(--color-rule); }
-.bp-chapter { display: grid; gap: var(--space-md) var(--gap-columns); padding: var(--space-xl) 0; }
-.bp-chapter + .bp-chapter { border-top: var(--rule-hair) solid var(--color-rule-2); }
+/* chapters as floors: each a slab of the sheet, the newest on top */
+.bp-chapters { display: grid; gap: var(--space-lg); margin: 0; padding: 0; list-style: none; }
+.bp-chapter { display: grid; gap: var(--space-md) var(--gap-columns); padding: var(--space-xl) var(--space-lg); background: var(--color-paper); border: var(--rule-hair) solid var(--color-rule);
+  box-shadow: 8px 8px 0 var(--color-chapter-edge, var(--color-face-edge)); }
 @media (min-width: 64rem) { .bp-chapter { grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr); } }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.motion-paused) .bp-chapter { transform: translate3d(calc(max(var(--p, 0) * -1, 0) * 60px), calc(max(var(--p, 0) * -1, 0) * -40px), 0); }
+}
 .bp-chapter-meta { display: flex; gap: var(--space-md); align-items: baseline; }
 @media (min-width: 64rem) { .bp-chapter-meta { flex-direction: column; gap: var(--space-xs); } }
-.bp-chapter-label { font-size: var(--text-2xl); }
+.bp-chapter-label { font: 700 var(--text-3xl)/1 var(--font-display); }
 .bp-chapter-years { font-size: var(--text-sm); color: var(--color-ink-2); }
 .bp-chapter-main { display: grid; gap: var(--space-sm); }
 .bp-chapter-main h3 { font-size: var(--text-xl); }
@@ -152,7 +158,8 @@ useSeoMeta({
 
 .bp-about-block { grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 64rem) { .bp-about-block { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr); } }
-.bp-about-list { margin-top: var(--space-sm); color: var(--color-ink); }
+.bp-about-list { margin-top: var(--space-sm); color: var(--color-petrol-ink); }
+.bp-about-block .bp-footer-value { color: var(--color-petrol-ink); }
 .bp-about-gap { margin-top: var(--space-lg); }
 .bp-about-actions .bp-actions { margin-top: var(--space-sm); flex-direction: column; align-items: flex-start; }
 </style>
