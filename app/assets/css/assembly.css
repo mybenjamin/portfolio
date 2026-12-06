@@ -108,3 +108,10 @@ span.bp-swatch { display: inline-block; width: 0.7em; height: 0.7em; margin-righ
   .as-shape--notch::before { clip-path: polygon(0 0, calc(100% - 96px) 0, calc(100% - 64px) 32px, 100% 32px, 100% 100%, 0 100%); }
   .as-shape--ridge::before { clip-path: polygon(0 32px, 50% 0, 100% 32px, 100% 100%, 0 100%); }
 }
+
+/* each job's sheet, as variables the road, its backdrop and the work cards all read */
+.as-job--ioco { --job-bg: var(--job-ioco-bg); --job-ink: var(--job-ioco-ink); --job-muted: var(--job-ioco-muted); --job-line: var(--job-ioco-line); }
+.as-job--kurtosys { --job-bg: var(--job-kurtosys-bg); --job-ink: var(--job-kurtosys-ink); --job-muted: var(--job-kurtosys-muted); --job-line: var(--job-kurtosys-line); }
+.as-job--luno { --job-bg: var(--job-luno-bg); --job-ink: var(--job-luno-ink); --job-muted: var(--job-luno-muted); --job-line: var(--job-luno-line); }
+.as-job--superbalist { --job-bg: var(--job-superbalist-bg); --job-ink: var(--job-superbalist-ink); --job-muted: var(--job-superbalist-muted); --job-line: var(--job-superbalist-line); }
+

@@ -122,44 +122,55 @@ const layers = [
           </h2>
           <p>Three case studies, newest first: what each team needed, and the part I built.</p>
         </div>
-        <ol
-          v-depth
-          class="as-modules"
-        >
+        <ol class="as-deck">
           <li
             v-for="(c, i) in caseStudies"
             :key="c.slug"
-            v-tilt="12"
-            class="bp-row-link as-module as-drift"
-            :style="{ '--d': -20 - i * 24, '--step': i }"
+            v-depth
+            :class="`as-deck-card as-job--${c.brand}`"
+            :style="{ '--i': i }"
           >
-            <div
-              class="as-cube"
-              aria-hidden="true"
-            >
-              <div class="as-cube-rig">
-                <div :class="`as-slab as-cube-slab as-branded brand-${c.brand}`">
-                  <div class="as-face as-top" />
-                  <div class="as-face as-front" />
-                  <div class="as-face as-side" />
-                </div>
+            <div class="as-deck-inner">
+              <div class="as-deck-copy">
+                <p class="as-deck-meta">
+                  <span class="bp-num">{{ pad(i + 1) }} of {{ pad(caseStudies.length) }}</span>
+                  <span>{{ c.period }}</span>
+                </p>
+                <h3 class="as-deck-company">
+                  {{ c.company }}
+                </h3>
+                <p class="as-deck-title">
+                  {{ c.title }}
+                </p>
+                <p class="as-deck-summary">
+                  {{ c.summary }}
+                </p>
+                <ul class="as-deck-stats">
+                  <li
+                    v-for="st in c.stats"
+                    :key="st.label"
+                  >
+                    <b>{{ st.value }}</b>
+                    <span>{{ st.label }}</span>
+                  </li>
+                </ul>
+                <NuxtLink
+                  :to="`/work/${c.slug}`"
+                  class="as-deck-link"
+                >
+                  Read the {{ c.company }} case study
+                </NuxtLink>
+              </div>
+              <div
+                class="as-deck-object as-drift"
+                style="--d: -60"
+              >
+                <JobObject
+                  :kind="c.brand"
+                  :year="Number.parseInt(c.period.replace(/^\D+/, ''), 10)"
+                />
               </div>
             </div>
-            <p class="bp-label as-module-meta">
-              <span class="bp-num">{{ pad(i + 1) }}</span>
-              <span>{{ c.period }}</span>
-            </p>
-            <h3 class="as-module-company">
-              <NuxtLink :to="`/work/${c.slug}`">
-                {{ c.company }}
-              </NuxtLink>
-            </h3>
-            <p class="as-module-title">
-              {{ c.title }}
-            </p>
-            <p class="bp-label">
-              {{ c.category }}
-            </p>
           </li>
         </ol>
       </div>
@@ -315,28 +326,38 @@ const layers = [
 .as-dim-line::before { left: 0; }
 .as-dim-line::after { right: 0; }
 
-/* work: the slanted slab, the modules climbing left to right */
+/* work: the slanted slab, the case studies as cards that stack on each other as you scroll */
 .as-work { --shape-bg: var(--color-face-top); padding-block: calc(var(--section-gap-s) + 48px); }
 .as-work-head { display: grid; gap: var(--space-sm); max-width: 40rem; margin-bottom: var(--space-2xl); }
 .as-work-head h2 { font-size: var(--text-section); }
-.as-modules { display: grid; gap: var(--gap-columns); margin: 0; padding: 0; list-style: none; }
-@media (min-width: 52rem) {
-  .as-modules { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
-  .as-module { margin-top: calc((2 - var(--step)) * 72px); }
-}
-.as-module { display: grid; gap: var(--space-xs); align-content: start; padding: var(--space-lg); background: var(--color-paper); border: var(--rule-hair) solid var(--color-rule); box-shadow: 6px 6px 0 var(--color-face-edge);
-  color: var(--color-ink-2); transition: box-shadow var(--dur-short) var(--ease-out), translate var(--dur-short) var(--ease-out); }
-.as-module:hover, .as-module:focus-within { translate: -3px -3px; box-shadow: 9px 9px 0 var(--color-face-edge); }
-.as-cube { position: relative; height: 190px; margin-bottom: var(--space-sm); }
-.as-cube-rig { position: absolute; left: 50%; top: 60px; transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(-45deg); }
-.as-cube-slab { --w: 84px; --t: 84px; left: -42px; top: -42px; width: var(--w); height: var(--w); }
-.as-module-meta { display: flex; justify-content: space-between; }
-.as-module-company { font-size: var(--text-2xl); }
-.as-module-company a { color: inherit; text-decoration: none; }
-.as-module-title { color: var(--color-ink); }
+.as-deck { display: grid; gap: var(--space-3xl); margin: 0; padding: 0; list-style: none; }
+.as-deck-card { position: sticky; top: calc(var(--ui-header-height) + var(--space-lg) + var(--i) * var(--space-lg)); }
+.as-deck-inner { display: grid; gap: var(--space-xl) var(--gap-columns); align-items: center; min-height: min(78vh, 680px); padding: var(--space-2xl) var(--space-2xl);
+  background: var(--job-bg); color: var(--job-ink); border: var(--rule-heavy) solid var(--color-face-edge); box-shadow: 10px 10px 0 var(--color-face-edge); transform-origin: 50% 0; }
+@media (min-width: 56rem) { .as-deck-inner { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
 @media (prefers-reduced-motion: no-preference) {
-  html:not(.motion-paused) .as-cube-rig { transform: rotateX(calc(58deg + var(--rx, 0deg))) rotateZ(calc(-45deg + var(--ry, 0deg) * 3)); transition: transform var(--dur-long) var(--ease-out); }
-  html:not(.motion-paused) .as-cube-slab { transform: translateZ(calc(max(var(--p, 0) * -1, 0) * 80px)); }
+  /* once a card has passed the middle it sinks back a little as the next one covers it */
+  html:not(.motion-paused) .as-deck-inner { transform: scale(calc(1 - clamp(0, var(--p, 0) - 0.15, 0.6) * 0.12)); }
+}
+.as-deck-copy { display: grid; gap: var(--space-sm); align-content: center; }
+.as-deck-meta { display: flex; justify-content: space-between; gap: var(--space-md); font-size: var(--text-sm); font-weight: 500; color: var(--job-muted); }
+.as-deck-meta .bp-num { color: inherit; }
+.as-deck-company { font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 0.95; color: var(--job-ink); }
+.as-deck-title { font: 600 var(--text-xl)/1.25 var(--font-display); color: var(--job-ink); max-width: 28ch; }
+.as-deck-summary { color: var(--job-ink); max-width: 52ch; }
+.as-deck-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); margin: var(--space-sm) 0 0; padding: var(--space-md) 0 0; list-style: none;
+  border-top: var(--rule-hair) solid color-mix(in oklab, var(--job-ink) 35%, transparent); }
+.as-deck-stats li { display: grid; gap: var(--space-2xs); align-content: start; min-width: 0; }
+.as-deck-stats b { font: 700 clamp(1.25rem, 2vw, 1.75rem)/1.05 var(--font-display); color: var(--job-ink); overflow-wrap: break-word; }
+.as-deck-stats span { font-size: var(--text-sm); color: var(--job-muted); }
+.as-deck-link { justify-self: start; margin-top: var(--space-sm); color: var(--job-ink); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+.as-deck-link:hover { text-decoration-color: transparent; }
+.as-deck-link:focus-visible { outline: 2px solid var(--job-ink); outline-offset: 4px; }
+.as-deck-object { position: relative; }
+@media (max-width: 40rem) {
+  .as-deck-card { position: static; }
+  .as-deck-inner { padding: var(--space-xl) var(--space-lg); min-height: auto; }
+  .as-deck-stats { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* what I do: copy on the left, three pillars standing on rising steps */

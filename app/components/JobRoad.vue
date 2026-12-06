@@ -147,12 +147,6 @@ onBeforeUnmount(() => {
 </template>
 
 <style>
-/* each job's sheet, as a set of variables the stop and the backdrop both read */
-.as-job--ioco { --job-bg: var(--job-ioco-bg); --job-ink: var(--job-ioco-ink); --job-muted: var(--job-ioco-muted); --job-line: var(--job-ioco-line); }
-.as-job--kurtosys { --job-bg: var(--job-kurtosys-bg); --job-ink: var(--job-kurtosys-ink); --job-muted: var(--job-kurtosys-muted); --job-line: var(--job-kurtosys-line); }
-.as-job--luno { --job-bg: var(--job-luno-bg); --job-ink: var(--job-luno-ink); --job-muted: var(--job-luno-muted); --job-line: var(--job-luno-line); }
-.as-job--superbalist { --job-bg: var(--job-superbalist-bg); --job-ink: var(--job-superbalist-ink); --job-muted: var(--job-superbalist-muted); --job-line: var(--job-superbalist-line); }
-
 .as-road { position: relative; isolation: isolate; color: var(--job-ink); }
 .as-road-backdrop { position: sticky; top: 0; height: 100vh; margin-bottom: -100vh; z-index: -1; display: none; }
 .as-road--live .as-road-backdrop { display: block; }
