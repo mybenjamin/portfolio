@@ -19,6 +19,13 @@ useSeoMeta({
   ogDescription: () => study.value?.summary
 })
 
+/* The whole page takes the company's brand colours (brands.css) */
+const brandPaper: Record<string, string> = { superbalist: '#161616', luno: '#202632', kurtosys: '#071935', ioco: '#0b3040' }
+useHead({
+  htmlAttrs: { class: () => `brand brand-${study.value?.brand}` },
+  meta: [{ name: 'theme-color', content: () => brandPaper[study.value?.brand ?? ''] }]
+})
+
 /* Scrollspy for the parts index */
 const active = ref(0)
 const parts = ref<HTMLElement[]>([])
@@ -62,7 +69,7 @@ onBeforeUnmount(() => io?.disconnect())
     </header>
 
     <section
-      class="bp-section bp-band"
+      class="bp-section bp-brand-band"
       aria-labelledby="snapshot"
     >
       <div class="bp-shell">
@@ -154,7 +161,10 @@ onBeforeUnmount(() => io?.disconnect())
     <div class="bp-shell bp-next-wrap">
       <div class="bp-row-link bp-next">
         <p class="bp-label">
-          Next case study, {{ next.company }}
+          <span
+            :class="`brand-${next.brand} bp-swatch`"
+            aria-hidden="true"
+          />Next case study, {{ next.company }}
         </p>
         <NuxtLink
           :to="`/work/${next.slug}`"

@@ -147,7 +147,7 @@ const layer = ref('rest')
             <tr
               v-for="(c, i) in caseStudies"
               :key="c.slug"
-              class="bp-row-link"
+              :class="`bp-row-link brand-${c.brand}`"
             >
               <td class="bp-num">
                 {{ pad(i + 1) }}
@@ -155,7 +155,10 @@ const layer = ref('rest')
               <td>
                 <h3 class="bp-work-company">
                   <NuxtLink :to="`/work/${c.slug}`">
-                    {{ c.company }}
+                    <span
+                      :class="`brand-${c.brand} bp-swatch`"
+                      aria-hidden="true"
+                    />{{ c.company }}
                   </NuxtLink>
                 </h3>
                 <p class="bp-work-title">
@@ -245,6 +248,7 @@ const layer = ref('rest')
           <li
             v-for="c in timeline"
             :key="c.company"
+            :class="`bp-brand-card brand-${c.brand}`"
           >
             <span class="bp-num bp-stage-years">{{ c.period }}</span>
             <h3>{{ c.company }}</h3>

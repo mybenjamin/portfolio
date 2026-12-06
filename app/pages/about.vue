@@ -37,7 +37,7 @@ useSeoMeta({
           <li
             v-for="c in chapters"
             :key="c.company"
-            class="bp-chapter"
+            :class="`bp-chapter bp-brand-row brand-${c.brand}`"
           >
             <div class="bp-chapter-meta">
               <span class="bp-num bp-chapter-label">{{ c.label }}</span>
@@ -45,7 +45,10 @@ useSeoMeta({
             </div>
             <div class="bp-chapter-main">
               <p class="bp-label">
-                {{ c.company }}, {{ c.role.toLowerCase() }}
+                <span
+                  class="bp-swatch"
+                  aria-hidden="true"
+                />{{ c.company }}, {{ c.role.toLowerCase() }}
               </p>
               <h3>{{ c.title }}</h3>
               <p

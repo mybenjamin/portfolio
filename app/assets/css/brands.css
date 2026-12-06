@@ -1,0 +1,75 @@
+/* Company themes. Each one re-sets the sheet tokens to that company's brand colours,
+ * taken from its own site (Dec 2026). Put .brand-<slug> on <html> to theme a whole
+ * page, or on one element to theme just that row or card.
+ *
+ *   --color-brand       brand fill (bands, swatches, primary button)
+ *   --color-brand-ink   text set on the brand fill
+ *   --color-brand-line  brand colour for rules and marks on the sheet (3:1 or better)
+ */
+
+.brand-superbalist {
+  /* Superbalist: black-and-white fashion editorial, a red for marks */
+  --color-paper: #161616; --color-paper-2: #1f1f1f; --color-paper-3: #282828;
+  --color-ink: #ffffff; --color-ink-2: #e8e8e8; --color-muted: #a9a9a9;
+  --color-rule: rgb(255 255 255 / 0.85); --color-rule-2: rgb(255 255 255 / 0.22);
+  --color-grid: rgb(255 255 255 / 0.05); --color-grid-2: rgb(255 255 255 / 0.11);
+  --color-brand: #ffffff; --color-brand-ink: #161616; --color-brand-line: #e3392c;
+  --color-accent-ink: #161616; --color-focus: #ffffff;
+}
+
+.brand-luno {
+  /* Luno: slate navy with Luno blue */
+  --color-paper: #202632; --color-paper-2: #1a1f29; --color-paper-3: #2a3241;
+  --color-ink: #ffffff; --color-ink-2: #e9ecf1; --color-muted: #a3aec6;
+  --color-rule: rgb(233 236 241 / 0.8); --color-rule-2: rgb(233 236 241 / 0.2);
+  --color-grid: rgb(233 236 241 / 0.05); --color-grid-2: rgb(233 236 241 / 0.1);
+  --color-brand: #162af1; --color-brand-ink: #ffffff; --color-brand-line: #6f7dff;
+  --color-accent-ink: #202632; --color-focus: #8f9bff;
+}
+
+.brand-kurtosys {
+  /* Kurtosys: deep navy with electric mint */
+  --color-paper: #071935; --color-paper-2: #0b2147; --color-paper-3: #112b58;
+  --color-ink: #ffffff; --color-ink-2: #d9e3fb; --color-muted: #9fb2db;
+  --color-rule: rgb(217 227 251 / 0.8); --color-rule-2: rgb(217 227 251 / 0.2);
+  --color-grid: rgb(217 227 251 / 0.05); --color-grid-2: rgb(217 227 251 / 0.1);
+  --color-brand: #31ff9c; --color-brand-ink: #071935; --color-brand-line: #31ff9c;
+  --color-accent-ink: #071935; --color-focus: #31ff9c;
+}
+
+.brand-ioco {
+  /* IOCO: petrol teal with sea-glass teal */
+  --color-paper: #0b3040; --color-paper-2: #082634; --color-paper-3: #103b4f;
+  --color-ink: #ffffff; --color-ink-2: #dcecec; --color-muted: #9ec7c6;
+  --color-rule: rgb(220 236 236 / 0.8); --color-rule-2: rgb(220 236 236 / 0.2);
+  --color-grid: rgb(220 236 236 / 0.05); --color-grid-2: rgb(220 236 236 / 0.1);
+  --color-brand: #6ab2b0; --color-brand-ink: #062230; --color-brand-line: #6ab2b0;
+  --color-accent-ink: #0b3040; --color-focus: #8fd0ce;
+}
+
+/* ---- what a themed page does with the brand colour ---- */
+.brand body { background: var(--color-paper); }
+.brand .bp-btn--primary { background: var(--color-brand); border-color: var(--color-brand); color: var(--color-brand-ink); }
+.brand .bp-btn--primary:hover { filter: brightness(1.08); background: var(--color-brand); }
+
+/* a brand stripe along the header's foot, so the switch reads at once */
+.brand .bp-header { box-shadow: inset 0 -4px 0 var(--color-brand); }
+
+/* the stats band turns into a solid brand panel */
+.bp-brand-band { background: var(--color-brand); color: var(--color-brand-ink); }
+.bp-brand-band h2, .bp-brand-band .bp-stat-value, .bp-brand-band .bp-stat-label { color: var(--color-brand-ink); }
+.bp-brand-band .bp-stats li { border-top-color: var(--color-brand-ink); }
+
+/* marks on the sheet take the brand line colour */
+.brand .bp-ticks li::before { background: var(--color-brand-line); height: 2px; }
+.brand .bp-parts-link[aria-current="true"] { border-left-color: var(--color-brand-line); }
+.brand .bp-part > .bp-num { color: var(--color-brand-line); }
+.brand .bp-case-facts { border-top: 3px solid var(--color-brand-line); }
+
+/* a small swatch beside a company name, used in lists that mix companies */
+.bp-swatch { display: inline-block; width: 0.7em; height: 0.7em; margin-right: 0.45em; vertical-align: 0.05em; background: var(--color-brand); outline: 1px solid var(--color-rule-2); }
+
+/* rows and cards themed one company at a time keep their own ground until hovered */
+.bp-brand-row { transition: background-color var(--dur-short) var(--ease-out); }
+.bp-brand-row:hover, .bp-brand-row:focus-within { background: var(--color-paper); }
+.bp-brand-card { border-top: 3px solid var(--color-brand-line); padding-top: var(--space-md); }

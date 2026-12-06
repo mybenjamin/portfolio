@@ -9,6 +9,7 @@
 @import "./tokens.css";
 @import "./base.css";
 @import "./blueprint.css";
+@import "./brands.css";
 
 @theme static {
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
