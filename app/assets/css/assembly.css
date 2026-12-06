@@ -115,3 +115,15 @@ span.bp-swatch { display: inline-block; width: 0.7em; height: 0.7em; margin-righ
 .as-job--luno { --job-bg: var(--job-luno-bg); --job-ink: var(--job-luno-ink); --job-muted: var(--job-luno-muted); --job-line: var(--job-luno-line); }
 .as-job--superbalist { --job-bg: var(--job-superbalist-bg); --job-ink: var(--job-superbalist-ink); --job-muted: var(--job-superbalist-muted); --job-line: var(--job-superbalist-line); }
 
+
+/* ---- case study pages: the whole page takes that job's road colours ---- */
+html.as-case {
+  --color-paper: var(--job-bg); --color-paper-2: color-mix(in oklab, var(--job-bg) 88%, var(--job-ink)); --color-paper-3: color-mix(in oklab, var(--job-bg) 78%, var(--job-ink));
+  --color-ink: var(--job-ink); --color-ink-2: var(--job-ink); --color-muted: var(--job-muted);
+  --color-rule: color-mix(in oklab, var(--job-ink) 70%, transparent); --color-rule-2: color-mix(in oklab, var(--job-ink) 22%, transparent);
+  --color-brand: var(--job-ink); --color-brand-ink: var(--job-bg); --color-brand-line: var(--job-line);
+  --color-accent: var(--job-line); --color-teal: var(--job-line); --color-teal-ink: var(--job-bg); --color-focus: var(--job-ink);
+  --color-face-edge: var(--job-ink);
+}
+html.as-case--ioco { color-scheme: light; }
+html.as-case .as-contact { --shape-bg: var(--color-paper-2); }

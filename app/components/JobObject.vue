@@ -158,8 +158,8 @@ const discs = 10
 .as-bag-handle { top: calc(30% - 70%); }
 .as-bag-handle--back { top: calc(70% - 70%); }
 .as-bag .as-front { display: grid; place-items: center; }
-.as-bag-tag { padding: 4px 10px; background: var(--job-superbalist-bg); color: var(--job-superbalist-ink); font: 700 var(--text-sm)/1 var(--font-display); transform: scaleY(-1) rotate(-6deg); transform-origin: top; }
+.as-bag-tag { padding: 4px 10px; background: var(--job-superbalist-bg); color: var(--job-superbalist-ink); font: 700 var(--text-sm)/1 var(--font-display); transform: rotate(-6deg); transform-origin: top; }
 @media (prefers-reduced-motion: no-preference) {
-  html:not(.motion-paused) .as-bag-tag { transform: scaleY(-1) rotate(calc(-6deg + var(--p, 0) * 40deg)); transition: transform var(--dur-long) var(--ease-out); }
+  html:not(.motion-paused) .as-bag-tag { transform: rotate(calc(-6deg + var(--p, 0) * 40deg)); transition: transform var(--dur-long) var(--ease-out); }
 }
 </style>
