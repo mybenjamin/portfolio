@@ -2,7 +2,11 @@
 import { profile } from '~/data/site'
 
 const { paused, restore } = useMotion()
-onMounted(restore)
+const theme = useTheme()
+onMounted(() => {
+  restore()
+  theme.restore()
+})
 
 useHead({
   htmlAttrs: { class: computed(() => (paused.value ? 'motion-paused' : '')) },
@@ -34,5 +38,6 @@ useSeoMeta({
       <NuxtPage />
     </UMain>
     <SiteFooter />
+    <SiteNarrator />
   </UApp>
 </template>

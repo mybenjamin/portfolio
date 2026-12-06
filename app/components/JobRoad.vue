@@ -92,6 +92,7 @@ onBeforeUnmount(() => {
         :key="s.company"
         ref="panels"
         v-depth
+        :data-narrate="s.brand"
         :class="`as-stop as-job--${s.brand}`"
         :data-side="i % 2 ? 'right' : 'left'"
       >

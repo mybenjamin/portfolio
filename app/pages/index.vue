@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { caseStudies, certifications, chapters, profile, skills, whatIDo } from '~/data/site'
+import { aiWorkflow, caseStudies, certifications, chapters, profile, skills, whatIDo } from '~/data/site'
 
 useSeoMeta({ ogTitle: `${profile.name} · ${profile.role}` })
 
@@ -11,17 +11,23 @@ const startYear = (period: string) => Number.parseInt(period, 10)
 const first = startYear(timeline[0]!.period)
 const now = new Date().getFullYear()
 const span = Math.max(now - first, 1)
-/* one block per year on the span's beam */
-const years = Array.from({ length: span }, (_, i) => first + i)
+/* one block per year on the span's beam, in the colour of the job that year (the road's colours),
+ * each later year at the same job a lighter step of it, so no two blocks match */
+const jobIn = (y: number) => [...timeline].reverse().find(c => startYear(c.period) <= y)!.brand
+const years = Array.from({ length: span }, (_, i) => first + i).map((y, i, all) => ({
+  y,
+  brand: jobIn(y),
+  shade: all.slice(0, i).filter(p => jobIn(p) === jobIn(y)).length
+}))
 
 /* the hero stack: the layers I build, bottom up, named from the toolkit */
 const group = (name: string) => skills.find(g => g.group === name)?.items ?? []
 const pick = (name: string, items: string[]) => group(name).filter(i => items.includes(i))
 const layers = [
-  { title: 'Data', detail: [...pick('Backend', ['Microsoft SQL Server']), ...pick('Languages', ['T-SQL'])].join(', ') },
-  { title: 'Services', detail: pick('Backend', ['Node.js', 'NestJS', 'ASP.NET MVC']).join(', ') },
-  { title: 'Interface', detail: pick('Frontend', ['Vue.js', 'Nuxt', 'Angular', 'React']).join(', ') },
-  { title: 'Delivery', detail: pick('Tools & platforms', ['Docker', 'Azure', 'Google Cloud']).join(', ') }
+  { title: 'Data', detail: [...pick('Backend', ['Microsoft SQL Server']), ...pick('Languages', ['T-SQL'])].join(', '), color: 'var(--job-luno-bg)' },
+  { title: 'Services', detail: pick('Backend', ['Node.js', 'NestJS', 'ASP.NET MVC']).join(', '), color: 'var(--job-kurtosys-bg)' },
+  { title: 'Interface', detail: pick('Frontend', ['Vue.js', 'Nuxt', 'Angular', 'React']).join(', '), color: 'var(--job-superbalist-bg)' },
+  { title: 'Delivery', detail: pick('Tools & platforms', ['Docker', 'Azure', 'Google Cloud']).join(', '), color: 'var(--job-ioco-bg)' }
 ]
 </script>
 
@@ -30,6 +36,7 @@ const layers = [
     <!-- Hero: an isometric stack of the layers I build -->
     <section
       id="hero"
+      data-narrate="hero"
       class="as-hero"
       aria-labelledby="hero-title"
     >
@@ -66,6 +73,7 @@ const layers = [
     <!-- The span: a stepped section, one block per year rising in a wave -->
     <section
       v-depth
+      data-narrate="span"
       class="bp-section as-shape as-shape--step as-span"
       aria-labelledby="span-title"
     >
@@ -87,10 +95,10 @@ const layers = [
         >
           <div class="as-beam-rig">
             <div
-              v-for="(y, i) in years"
-              :key="y"
-              class="as-slab as-beam-block"
-              :style="{ '--i': i, '--n': years.length }"
+              v-for="(b, i) in years"
+              :key="b.y"
+              class="as-slab as-tinted as-beam-block"
+              :style="{ '--i': i, '--n': years.length, '--c': `var(--job-${b.brand}-bg)`, '--shade': b.shade }"
             >
               <div class="as-face as-top" />
               <div class="as-face as-front" />
@@ -112,6 +120,7 @@ const layers = [
     <!-- Work: a slanted slab, the modules set out as a staircase -->
     <section
       id="work"
+      data-narrate="work"
       class="bp-section as-shape as-shape--slant as-work"
       aria-labelledby="work-title"
     >
@@ -179,6 +188,7 @@ const layers = [
     <!-- What I do: a notched section, the three pillars standing on rising steps -->
     <section
       id="about"
+      data-narrate="what"
       class="bp-section as-shape as-shape--notch as-what"
       aria-labelledby="what-title"
     >
@@ -219,6 +229,37 @@ const layers = [
       </div>
     </section>
 
+    <!-- How I work with Claude: three steps on a cobalt rail, the human at the end of it -->
+    <section
+      id="ai"
+      data-narrate="ai"
+      class="bp-section as-ai"
+      aria-labelledby="ai-title"
+    >
+      <div class="bp-shell">
+        <div class="bp-head">
+          <h2 id="ai-title">
+            {{ aiWorkflow.title }}
+          </h2>
+          <p>{{ aiWorkflow.intro }}</p>
+        </div>
+        <ol class="as-ai-steps">
+          <li
+            v-for="(st, i) in aiWorkflow.steps"
+            :key="st.title"
+            v-reveal="i * 0.08"
+          >
+            <span class="as-ai-num bp-num">{{ pad(i + 1) }}</span>
+            <h3>{{ st.title }}</h3>
+            <p>{{ st.text }}</p>
+          </li>
+        </ol>
+        <p class="as-ai-principle">
+          {{ aiWorkflow.principle }}
+        </p>
+      </div>
+    </section>
+
     <!-- Experience: a long road, each job in its own colours -->
     <section
       id="experience"
@@ -243,6 +284,7 @@ const layers = [
     <!-- Toolkit: a ridged section, each group a stack of tiles, one per tool -->
     <section
       id="toolkit"
+      data-narrate="toolkit"
       class="bp-section as-shape as-shape--ridge as-toolkit"
       aria-labelledby="tools-title"
     >
@@ -314,11 +356,16 @@ const layers = [
 .as-span-lead { max-width: 52ch; }
 .as-beam { position: relative; height: 170px; margin-top: var(--space-xl); }
 .as-beam-rig { position: absolute; left: 4%; top: 60px; transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(-45deg); }
-.as-beam-block { --w: clamp(36px, 5vw, 64px); --t: calc(var(--w) * (0.4 + var(--i) * 0.12)); width: var(--w); height: var(--w);
+.as-beam-block { --w: clamp(36px, 5vw, 64px); --h: calc(var(--w) * (0.4 + var(--i) * 0.12)); --t: var(--h); width: var(--w); height: var(--w);
   left: calc(var(--i) * var(--w) * 0.8); top: calc(var(--i) * var(--w) * 0.8); transform: translateZ(var(--t)); }
-.as-beam-block:last-child { --color-face-top: var(--color-teal); --color-face-left: var(--color-face-right); }
 @media (prefers-reduced-motion: no-preference) {
-  html:not(.motion-paused) .as-beam-block { transform: translateZ(calc(var(--t) + sin(var(--i) * 0.9 + var(--p, 0) * 6) * 14px)); }
+  /* the road builds as you scroll: --b runs 0 to 1 as the section comes up to the middle of the screen,
+   * and each year's block rises out of the beam in turn, the first year first */
+  html:not(.motion-paused) .as-beam-block {
+    --b: clamp(0, (var(--p, 0) + 0.7) / 0.6, 1);
+    --k: clamp(0, var(--b) * (var(--n) + 1) - var(--i), 1);
+    --t: calc(var(--h) * max(var(--k), 0.05));
+  }
 }
 .as-dim { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-sm); margin-top: var(--space-lg); }
 .as-dim-line { position: relative; height: var(--rule-hair); background: var(--color-ink); }
@@ -379,6 +426,21 @@ const layers = [
   .as-step { height: 110px; }
   .as-step-slab { --t: 40px; }
 }
+
+/* how I work with Claude: three steps on a rail, then the line that matters */
+.as-ai { padding-block: var(--section-gap-s); }
+.as-ai-steps { position: relative; display: grid; gap: var(--space-xl) var(--gap-columns); margin: 0; padding: 0; list-style: none; counter-reset: none; }
+@media (min-width: 56rem) { .as-ai-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.as-ai-steps li { position: relative; display: grid; gap: var(--space-sm); align-content: start; padding: var(--space-lg); background: var(--color-paper);
+  border: var(--rule-heavy) solid var(--color-ink); box-shadow: 6px 6px 0 var(--color-teal); }
+.as-ai-steps h3 { font-size: var(--text-xl); }
+.as-ai-num { display: inline-grid; place-items: center; width: 40px; height: 40px; background: var(--color-teal); color: var(--color-teal-ink); font-family: var(--font-display); font-weight: 700; }
+/* the arrows between the steps */
+@media (min-width: 56rem) {
+  .as-ai-steps li + li::before { content: ""; position: absolute; top: 40px; right: calc(100% + 4px); width: calc(var(--gap-columns) - 8px); height: var(--rule-heavy); background: var(--color-ink); }
+}
+.as-ai-principle { margin-top: var(--space-2xl); max-width: 36ch; padding-left: var(--space-lg); border-left: 6px solid var(--color-teal);
+  font: 700 var(--text-2xl)/1.2 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); text-wrap: balance; }
 
 /* experience: the heading, then the road runs full width */
 .as-experience { padding-top: var(--section-gap-s); }

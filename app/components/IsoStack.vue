@@ -11,7 +11,7 @@
 import type { Brand } from '~/data/site'
 
 defineProps<{
-  layers: { title: string, detail: string, brand?: Brand }[]
+  layers: { title: string, detail: string, brand?: Brand, color?: string }[]
   mode: 'open' | 'assemble'
   label: string
 }>()
@@ -30,8 +30,8 @@ defineProps<{
         <div
           v-for="(l, i) in layers"
           :key="l.title"
-          :class="['as-slab', 'as-stack-slab', l.brand && `as-branded brand-${l.brand}`]"
-          :style="{ '--i': i }"
+          :class="['as-slab', 'as-stack-slab', l.brand && `as-branded brand-${l.brand}`, l.color && 'as-tinted']"
+          :style="{ '--i': i, '--c': l.color }"
         >
           <div class="as-face as-top" />
           <div class="as-face as-front" />

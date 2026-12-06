@@ -30,6 +30,28 @@ export const whatIDo = {
   ]
 }
 
+/* How I work with AI. Written for Yusuf to edit: keep it true to how you actually work. */
+export const aiWorkflow = {
+  title: 'How I work with Claude',
+  intro:
+    'I use Claude, Anthropic’s AI model, as a pair programmer, mostly through Claude Code in my editor and terminal. It takes the slow, mechanical parts so I can spend my time on the parts that need judgement.',
+  steps: [
+    {
+      title: 'Explore',
+      text: 'Before I commit to an approach, I have Claude sketch two or three, sometimes as real branches I can click through. This site’s redesign started as three directions side by side.'
+    },
+    {
+      title: 'Build',
+      text: 'I write the brief and the constraints. Claude drafts against the repo’s own patterns, types and lint rules, and I read every diff before it lands.'
+    },
+    {
+      title: 'Check',
+      text: 'A second pass for bugs, accessibility and edge cases, then the tests and a look in a real browser. Nothing ships because a model said it was fine.'
+    }
+  ],
+  principle: 'The AI does a lot of the typing. The decisions, and the responsibility for them, stay mine.'
+}
+
 export type Brand = 'superbalist' | 'luno' | 'kurtosys' | 'ioco'
 
 export interface CaseStudyPart {

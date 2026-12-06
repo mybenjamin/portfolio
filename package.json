@@ -9,7 +9,8 @@
     "postinstall": "nuxt prepare",
     "lint": "eslint .",
     "typecheck": "nuxt typecheck",
-    "generate": "nuxt generate"
+    "generate": "nuxt generate",
+    "narration": "node --env-file-if-exists=.env scripts/narration.ts"
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.161",

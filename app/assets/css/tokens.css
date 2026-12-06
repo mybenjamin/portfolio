@@ -1,4 +1,4 @@
-/* Assembly tokens: a pale drafting sheet, petrol ink, IOCO teal for the systems drawn on it. */
+/* Assembly tokens: a bone drafting sheet, navy ink, cobalt for the systems drawn on it. Dark sheet below. */
 :root {
   color-scheme: light;
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
@@ -10,16 +10,16 @@
   --container: 1320px; --gutter: 56px; --gap-columns: 32px; --section-gap-s: 112px; --section-gap: 144px;
   --z-base: 1; --z-raised: 10; --z-sticky-nav: 300; --z-modal: 400;
 
-  /* the sheet */
-  --color-paper: #eef3f2; --color-paper-2: #e3ecea; --color-paper-3: #d4e1df;
-  --color-ink: #0b2a30; --color-ink-2: #22444a; --color-muted: #4b686d;
-  --color-rule: rgb(11 42 48 / 0.72); --color-rule-2: rgb(11 42 48 / 0.16);
-  --color-grid: rgb(15 124 120 / 0.09); --color-grid-2: rgb(15 124 120 / 0.2);
-  /* the systems: teal faces lit from the top left */
-  --color-teal: #0f7c78; --color-teal-ink: #ffffff;
-  --color-face-top: #8cc7c4; --color-face-left: #4f9f9c; --color-face-right: #2d7774; --color-face-edge: #0b3040;
-  --color-petrol: #0b3040; --color-petrol-ink: #e6f2f1; --color-petrol-muted: #a6c9c7;
-  --color-accent: #0f7c78; --color-accent-ink: #ffffff; --color-focus: #0b3040;
+  /* the sheet: bone paper, navy ink */
+  --color-paper: #f4f2ec; --color-paper-2: #ebe8df; --color-paper-3: #dedad0;
+  --color-ink: #0d1b3d; --color-ink-2: #23315a; --color-muted: #505b7a;
+  --color-rule: rgb(13 27 61 / 0.72); --color-rule-2: rgb(13 27 61 / 0.16);
+  --color-grid: rgb(35 71 214 / 0.08); --color-grid-2: rgb(35 71 214 / 0.18);
+  /* the systems: cobalt faces lit from the top left (the --color-teal / --color-petrol names are roles, kept from the first palette) */
+  --color-teal: #2347d6; --color-teal-ink: #ffffff;
+  --color-face-top: #a9b9f5; --color-face-left: #6f88ea; --color-face-right: #2f4fc4; --color-face-edge: #0d1b3d;
+  --color-petrol: #0d1b3d; --color-petrol-ink: #eef1fb; --color-petrol-muted: #aab6dc;
+  --color-accent: #2347d6; --color-accent-ink: #ffffff; --color-focus: #0d1b3d;
   /* each employer's own ground (brands.css), for the hard shadow under its floor on /about */
   --chapter-superbalist: #161616; --chapter-luno: #162af1; --chapter-kurtosys: #071935; --chapter-ioco: #0b3040;
   /* the job road: each job's sheet as you scroll through it (owner's choice, not the brand sheets) */
@@ -44,3 +44,18 @@
 }
 /* case-study pages take the company's dark brand sheet (brands.css); the slabs take its colour */
 .brand { color-scheme: dark; --color-face-top: var(--color-brand-line); --color-face-left: color-mix(in oklab, var(--color-brand-line) 72%, var(--color-paper)); --color-face-right: color-mix(in oklab, var(--color-brand-line) 48%, var(--color-paper)); --color-face-edge: var(--color-ink); --color-teal: var(--color-brand-line); --color-accent: var(--color-brand-line); --color-focus: var(--color-ink); --shadow-slab: 0 18px 30px -18px rgb(0 0 0 / 0.7); }
+
+/* the dark sheet: night-blue paper, cobalt lit up. It is the default; the light sheet above shows only
+ * when the visitor picks it (html[data-theme="light"]). Case-study pages keep their job colours either way. */
+:root:not([data-theme="light"]):not(.as-case) {
+  color-scheme: dark;
+  --color-paper: #0b1224; --color-paper-2: #111a33; --color-paper-3: #1a2547;
+  --color-ink: #eef1fb; --color-ink-2: #c9d1ec; --color-muted: #96a1c6;
+  --color-rule: rgb(238 241 251 / 0.7); --color-rule-2: rgb(238 241 251 / 0.16);
+  --color-grid: rgb(111 140 255 / 0.07); --color-grid-2: rgb(111 140 255 / 0.15);
+  --color-teal: #6f8cff; --color-teal-ink: #0b1224;
+  --color-face-top: #5b78f5; --color-face-left: #3653cf; --color-face-right: #1f3494; --color-face-edge: #04081a;
+  --color-petrol: #050a18; --color-petrol-ink: #eef1fb; --color-petrol-muted: #9aa6cf;
+  --color-accent: #6f8cff; --color-accent-ink: #0b1224; --color-focus: #aebcff;
+  --shadow-slab: 0 18px 30px -18px rgb(0 0 0 / 0.7);
+}

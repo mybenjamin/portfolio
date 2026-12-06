@@ -16,7 +16,9 @@ export default defineNuxtConfig({
     baseURL: '/',
     head: {
       htmlAttrs: { lang: 'en' },
-      meta: [{ name: 'theme-color', content: '#eef3f2' }]
+      meta: [{ name: 'theme-color', content: '#0b1224' }],
+      // the visitor's light/dark choice, set before first paint (useTheme)
+      script: [{ innerHTML: 'try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}' }]
     }
   },
 

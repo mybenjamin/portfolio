@@ -15,6 +15,7 @@ async function copyEmail() {
 <template>
   <section
     id="contact"
+    data-narrate="contact"
     class="bp-section as-shape as-shape--notch as-contact"
     aria-labelledby="contact-title"
   >

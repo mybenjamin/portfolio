@@ -87,6 +87,12 @@ span.bp-swatch { display: inline-block; width: 0.7em; height: 0.7em; margin-righ
 .as-front { left: 0; top: 100%; width: 100%; height: var(--t, 24px); background: var(--color-face-left); box-shadow: inset 0 0 0 1px var(--color-face-edge); transform-origin: top; transform: rotateX(-90deg); }
 .as-side { right: 100%; top: 0; width: var(--t, 24px); height: 100%; background: var(--color-face-right); box-shadow: inset 0 0 0 1px var(--color-face-edge); transform-origin: right; transform: rotateY(-90deg); }
 
+/* a slab in its own colour: set --c (and --shade, 0 up, for a lighter step of it); the faces are lit from it */
+.as-tinted {
+  --c0: color-mix(in oklab, var(--c) calc(100% - var(--shade, 0) * 20%), white);
+  --color-face-top: color-mix(in oklab, var(--c0) 70%, white); --color-face-left: var(--c0); --color-face-right: color-mix(in oklab, var(--c0) 65%, black);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html:not(.motion-paused) .as-drift { transform: translate3d(0, calc(var(--p, 0) * var(--d, 40) * 1px), 0); will-change: transform; }
 }
