@@ -15,7 +15,7 @@ async function copyEmail() {
 <template>
   <section
     id="contact"
-    class="bp-section bp-band"
+    class="bp-section as-shape as-shape--notch as-contact"
     aria-labelledby="contact-title"
   >
     <div class="bp-shell bp-contact">
@@ -79,12 +79,13 @@ async function copyEmail() {
 </template>
 
 <style>
-.bp-contact { display: grid; gap: var(--space-xl) var(--gap-columns); }
-@media (min-width: 64rem) { .bp-contact { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; } }
-.bp-contact h2 { font-size: var(--text-section); max-width: 14ch; }
-.bp-contact-lead { margin-top: var(--space-md); }
-.bp-contact-block { grid-template-columns: repeat(2, minmax(0, 1fr)); box-shadow: 6px 6px 0 var(--color-face-edge); }
-.bp-contact-email { grid-column: 1 / -1; }
+/* contact: a notched slab, the question set large across the top and the ways in below */
+.as-contact { --shape-bg: var(--color-face-top); padding-top: calc(var(--section-gap-s) + 24px); }
+.bp-contact { display: grid; gap: var(--space-2xl); }
+.bp-contact h2 { font-size: clamp(2.5rem, 6vw, 5.5rem); line-height: 0.95; max-width: 14ch; }
+.bp-contact-lead { margin-top: var(--space-md); color: var(--color-ink); }
+.bp-contact-block { grid-template-columns: minmax(0, 1fr); box-shadow: 8px 8px 0 var(--color-face-edge); }
+@media (min-width: 52rem) { .bp-contact-block { grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 3fr); } }
 .bp-contact-address { display: inline-block; margin-top: var(--space-xs); font: 600 clamp(1.125rem, 2.2vw, 1.75rem)/1.25 var(--font-display); overflow-wrap: anywhere; }
 .bp-contact-actions { margin-top: var(--space-lg); }
 </style>

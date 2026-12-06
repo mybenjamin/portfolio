@@ -22,6 +22,14 @@
   --color-accent: #0f7c78; --color-accent-ink: #ffffff; --color-focus: #0b3040;
   /* each employer's own ground (brands.css), for the hard shadow under its floor on /about */
   --chapter-superbalist: #161616; --chapter-luno: #162af1; --chapter-kurtosys: #071935; --chapter-ioco: #0b3040;
+  /* the job road: each job's sheet as you scroll through it (owner's choice, not the brand sheets) */
+  --job-ioco-bg: #f2c230; --job-ioco-ink: #231b00; --job-ioco-muted: #4a3b00; --job-ioco-line: #0b3040;
+  --job-kurtosys-bg: #b3261e; --job-kurtosys-ink: #fff4f2; --job-kurtosys-muted: #ffd3cc; --job-kurtosys-line: #ffe7e3;
+  --job-luno-bg: #0b1f4d; --job-luno-ink: #eef3ff; --job-luno-muted: #aebde9; --job-luno-line: #7d95ff;
+  --job-superbalist-bg: #1d6b45; --job-superbalist-ink: #effaf3; --job-superbalist-muted: #bfe6cf; --job-superbalist-line: #d6f5e2;
+  /* the objects on the road */
+  --color-btc: #f7931a; --color-btc-dark: #c46f09; --color-btc-ink: #ffffff;
+  --color-sheet: #fffdf4; --color-bag: #ffffff; --color-bag-shade: #dfeee5; --color-bag-edge: #0d3b25;
   --shadow-slab: 0 18px 30px -18px rgb(11 42 48 / 0.45);
 
   --font-display: "Encode Sans Expanded", ui-sans-serif, sans-serif;

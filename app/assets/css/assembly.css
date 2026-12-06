@@ -90,3 +90,21 @@ span.bp-swatch { display: inline-block; width: 0.7em; height: 0.7em; margin-righ
 @media (prefers-reduced-motion: no-preference) {
   html:not(.motion-paused) .as-drift { transform: translate3d(0, calc(var(--p, 0) * var(--d, 40) * 1px), 0); will-change: transform; }
 }
+
+/* ---- section outlines: the ground is a clipped layer behind the content, so the content is never cut ---- */
+.as-shape { position: relative; isolation: isolate; }
+.as-shape::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--shape-bg, var(--color-paper-2)); }
+/* a stepped top, like a section cut through a floor */
+.as-shape--step::before { clip-path: polygon(0 64px, 30% 64px, 30% 32px, 62% 32px, 62% 0, 100% 0, 100% 100%, 0 100%); }
+/* a slab cut on the slant at both ends */
+.as-shape--slant::before { clip-path: polygon(0 72px, 100% 0, 100% calc(100% - 72px), 0 100%); }
+/* a notch out of the top right corner */
+.as-shape--notch::before { clip-path: polygon(0 0, calc(100% - 220px) 0, calc(100% - 160px) 60px, 100% 60px, 100% 100%, 0 100%); }
+/* an isometric ridge: the top rises to a point like the near edge of a block */
+.as-shape--ridge::before { clip-path: polygon(0 80px, 50% 0, 100% 80px, 100% 100%, 0 100%); }
+@media (max-width: 40rem) {
+  .as-shape--step::before { clip-path: polygon(0 32px, 50% 32px, 50% 0, 100% 0, 100% 100%, 0 100%); }
+  .as-shape--slant::before { clip-path: polygon(0 32px, 100% 0, 100% calc(100% - 32px), 0 100%); }
+  .as-shape--notch::before { clip-path: polygon(0 0, calc(100% - 96px) 0, calc(100% - 64px) 32px, 100% 32px, 100% 100%, 0 100%); }
+  .as-shape--ridge::before { clip-path: polygon(0 32px, 50% 0, 100% 32px, 100% 100%, 0 100%); }
+}
